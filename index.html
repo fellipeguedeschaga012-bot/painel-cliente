@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NexZap</title>
+<link rel="icon" href="./favicon.png" type="image/png" sizes="96x96">
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("nz-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style>
+:root{--bg:#06080a;--s:#0d1311;--s2:#131b18;--b:#1e2925;--t:#eaf3ee;--m:#8b9a93;--g:#22e07a;--r:#e5666b;--y:#f5b942;--bl:#7cc4ff;--on:#04130b;--s3:#0a100e;--glow:#0f3b27;--grid:#ffffff10;--bar:#ffffff0f;--hov:#ffffff05;--out:#c4cdc9;--gs:#22e07a14;--kb:#2d5c43;--tipbg:#000d;--navbg:#080c0bf2;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme=light]{--bg:#f2f6f4;--s:#ffffff;--s2:#e8f0ec;--s3:#f7faf8;--b:#d6e1db;--t:#0f1a15;--m:#5a6a62;--g:#0b8a4b;--r:#cf3b46;--y:#a96a00;--bl:#1f7fc4;--on:#ffffff;--glow:#cdeedd;--grid:#0f1a1514;--bar:#0f1a1512;--hov:#0f1a1508;--out:#3d4a44;--gs:#0b8a4b18;--kb:#8cc9a8;--tipbg:#fffffff2;--navbg:#ffffffF2;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}
+a,button,input,select,textarea,[role="button"]{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,var(--glow) 0,transparent 60%),var(--bg);background-repeat:no-repeat;min-height:100vh;min-height:100dvh;color:var(--t);font:14px/1.45 Manrope,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:230px 1fr}
+.side{position:sticky;top:0;align-self:start;height:100vh;padding:22px 14px;border-right:1px solid var(--b);display:flex;flex-direction:column;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:4px 10px 18px}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--g);color:var(--on);display:grid;place-items:center}
+.brand-crop{position:relative;display:block;flex:0 0 44px;width:44px;height:44px;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none}
+.brand-crop img{position:absolute;display:block;width:100%;height:100%;left:0;top:0;object-fit:contain;filter:none}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;color:var(--m);text-decoration:none;font-weight:600;transition:.2s}
+nav a:hover{color:var(--t);background:var(--s2)}
+nav a.on{color:var(--g);background:var(--gs);box-shadow:inset 3px 0 0 var(--g)}
+.sh{display:none}
+main{padding:28px clamp(16px,3vw,40px) 60px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px}.top.nogr{justify-content:flex-end}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+h2{margin:0;font-size:17px;font-weight:700}
+.mut{color:var(--m);margin:2px 0 0}
+.seg{display:inline-flex;background:var(--s);border:1px solid var(--b);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:7px 13px;border-radius:9px;color:var(--m);font-weight:600;transition:.2s}
+.seg button.on{background:var(--g);color:var(--on)}
+.tr{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.th{width:40px;height:40px;border-radius:12px;border:1px solid var(--b);background:var(--s);color:var(--t);display:grid;place-items:center;transition:.2s;flex:none}
+.th:hover{border-color:var(--g);color:var(--g)}
+.cust{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+input,select{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:8px 11px;outline:0;min-width:0}
+input:focus,select:focus,button:focus-visible{border-color:var(--g);outline:2px solid #22e07a40}
+.card{background:linear-gradient(180deg,var(--s),var(--s3));border:1px solid var(--b);border-radius:18px;padding:20px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{transition:.25s}.kpi:hover{border-color:var(--kb);transform:translateY(-2px)}
+.kh{display:flex;justify-content:space-between;color:var(--m);font-weight:600}
+.ko{width:34px;height:34px;border-radius:10px;background:var(--s2);display:grid;place-items:center;color:var(--g)}
+.kv{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+.ks{color:var(--m);font-size:12px}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;background:var(--s2);color:var(--m)}
+.chip.up{background:var(--gs);color:var(--g)}.chip.dn{background:#e5666b1f;color:var(--r)}.chip.wn{background:#f5b9421f;color:var(--y)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{border:1px solid var(--b);background:none;border-radius:99px;padding:5px 12px;color:var(--t);font-weight:600;font-size:12px;transition:.2s}
+.pill.off{opacity:.4}.pill.on{border-color:var(--g);color:var(--g)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#cw{position:relative}#svg{width:100%;height:auto;display:block;touch-action:pan-y}
+#tip{position:absolute;top:6px;pointer-events:none;background:var(--tipbg);color:var(--t);border:1px solid var(--b);border-radius:12px;padding:8px 12px;font-size:12px;white-space:nowrap;backdrop-filter:blur(6px);transition:left .08s}
+#tip s{color:var(--m);margin-left:6px}
+.dn2{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dn2 svg{width:170px;flex:none;margin:auto}
+.dn2 .seg2{cursor:pointer;transition:opacity .2s,stroke-width .2s}.seg2.dim{opacity:.25}.seg2:hover{stroke-width:26}
+.cl{flex:1;min-width:210px;display:flex;flex-direction:column;gap:4px}
+.ci{padding:7px 9px;border-radius:10px;cursor:pointer;transition:.2s}.ci:hover,.ci.on{background:var(--s2)}
+.ci div{display:flex;justify-content:space-between;gap:8px;font-weight:600}.ci small{color:var(--m);font-weight:500}
+.bar{height:5px;border-radius:9px;background:var(--bar);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.ins{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--b)}.ins:last-child{border:0}
+.ins .ko{flex:none;width:30px;height:30px}.ins.warn .ko{color:var(--y)}.ins.good .ko{color:var(--g)}.ins.info .ko{color:var(--bl)}
+.task-hero{position:relative;overflow:hidden;background:radial-gradient(480px 220px at 100% 0%,color-mix(in srgb,var(--g) 15%,transparent),transparent 70%),linear-gradient(145deg,var(--s),var(--s3))}
+.task-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid color-mix(in srgb,var(--g) 14%,transparent);border-radius:50%;right:-64px;top:-110px;pointer-events:none}#taskActionStatus:empty{display:none}
+.task-heading{display:flex;align-items:center;gap:12px}.task-heading .ko{width:42px;height:42px;border-radius:14px;background:var(--gs);color:var(--g);display:grid;place-items:center;flex:none}
+.task-heading p{margin:4px 0 0;color:var(--m)}.task-summary{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 14px}.task-summary .chip{padding:6px 11px}.task-summary .pending{color:var(--g);background:var(--gs)}.task-summary .finished{color:var(--m)}
+.task-progress{height:6px;background:var(--bar);border-radius:99px;overflow:hidden;margin:0 0 18px}.task-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--g),#71f7b1);transition:width .35s}
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}.task-item{display:flex;align-items:flex-start;gap:12px;padding:15px;border:1px solid var(--b);border-radius:15px;background:color-mix(in srgb,var(--s2) 72%,transparent);transition:transform .18s,border-color .18s}.task-item:hover{transform:translateY(-2px);border-color:var(--kb)}
+.task-mark{width:25px;height:25px;border-radius:9px;border:1px solid var(--kb);background:var(--gs);color:var(--g);display:grid;place-items:center;flex:none}.task-item.completed .task-mark{background:var(--g);color:var(--on)}.task-content{min-width:0;flex:1}.task-title{font-weight:700;overflow-wrap:anywhere}.task-item.completed .task-title{color:var(--m);text-decoration:line-through}.task-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.task-meta .chip{font-weight:600}.task-meta .due{color:var(--bl)}.task-meta .late{color:var(--r);background:#e5666b1f}.task-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.task-empty{padding:24px 16px;text-align:center;border:1px dashed var(--b);border-radius:15px;background:color-mix(in srgb,var(--s2) 40%,transparent)}.task-empty .ko{width:42px;height:42px;margin:0 auto 10px;border-radius:14px;background:var(--gs);color:var(--g);display:grid;place-items:center}.task-empty p{margin:4px 0;color:var(--m)}
+.agenda-list{display:grid;gap:10px}.agenda-day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--b);border-radius:15px;background:color-mix(in srgb,var(--s2) 55%,transparent)}.agenda-date{display:flex;flex-direction:column;gap:3px}.agenda-date strong{font-size:14px;text-transform:capitalize}.agenda-date span{color:var(--m);font-size:12px}.agenda-events{display:grid;gap:10px}.agenda-event{display:flex;align-items:center;gap:10px;min-width:0}.agenda-kind{flex:none;padding:4px 9px;border-radius:99px;background:var(--gs);color:var(--g);font-size:11px;font-weight:800}.agenda-kind.reminder{background:#7cc4ff18;color:var(--bl)}.agenda-kind.bill{background:#f5b9421a;color:var(--y)}.agenda-copy{min-width:0;flex:1}.agenda-name{font-weight:700;overflow-wrap:anywhere}.agenda-detail{margin-top:2px;color:var(--m);font-size:12px}.agenda-time{flex:none;color:var(--m);font-size:12px;font-weight:700;white-space:nowrap}.agenda-empty{padding:22px 16px;text-align:center;border:1px dashed var(--b);border-radius:15px;color:var(--m)}.agenda-warning{margin:0 0 12px;color:var(--y);font-size:12px}
+.notice-list{display:grid;gap:9px}.notice-item{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border:1px solid var(--b);border-radius:14px;background:color-mix(in srgb,var(--s2) 55%,transparent)}.notice-mark{width:9px;height:9px;border-radius:50%;background:var(--y);margin-top:6px;flex:none}.notice-item.overdue .notice-mark,.notice-item.limit-over .notice-mark{background:var(--r)}.notice-item.bill-due .notice-mark{background:var(--bl)}.notice-copy{min-width:0;flex:1}.notice-title{font-weight:700;overflow-wrap:anywhere}.notice-detail{color:var(--m);font-size:12px;margin-top:3px}.notice-type{flex:none}.notice-empty{padding:19px 15px;text-align:center;border:1px dashed var(--b);border-radius:15px;color:var(--m)}
+.fl{display:flex;gap:8px;flex-wrap:wrap}.fl input{flex:1;min-width:140px}
+.btn{background:var(--g);color:var(--on);border:0;border-radius:11px;padding:9px 16px;font-weight:700;display:inline-flex;gap:6px;align-items:center;transition:.2s}
+.btn:hover{filter:brightness(1.1)}.btn.gh{background:none;color:var(--t);border:1px solid var(--b)}
+.tw{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:480px}
+th{text-align:left;color:var(--m);font-weight:600;font-size:12px;padding:8px 10px}
+td{padding:11px 10px;border-top:1px solid var(--b)}tr:hover td{background:var(--hov)}
+td.v{text-align:right;font-weight:700;white-space:nowrap}.in{color:var(--g)}.out{color:var(--out)}
+.tx-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:16px 0}
+.tx-filters label{display:grid;align-content:start;gap:5px;color:var(--m);font-size:12px;font-weight:700}
+.tx-filters input,.tx-filters select{width:100%;font-size:13px}
+.tx-result-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tx-results{color:var(--m);font-size:12px;margin:0}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.big{font-size:22px;font-weight:800}.sp{display:flex;justify-content:space-between;gap:8px;margin:6px 0;color:var(--m)}.sp b{color:var(--t)}
+.lim{width:96px;text-align:right}
+dialog{background:var(--s);color:var(--t);border:1px solid var(--b);border-radius:20px;padding:24px;width:min(420px,92vw)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}dialog[open]{animation:pop .25s}
+dialog label{display:block;margin:12px 0 4px;color:var(--m);font-weight:600}dialog input,dialog select{width:100%}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.budget-action{border:1px solid var(--b);background:var(--s2);color:var(--g);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700}.budget-action:hover{border-color:var(--g)}.budget-action.del{color:var(--r)}.btn.danger{background:var(--r);color:#fff}
+.ah{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--gs);color:var(--g);display:grid;place-items:center;font-size:22px;font-weight:800;flex:none;box-shadow:inset 0 0 0 2px var(--kb)}
+.acf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;max-width:760px}
+.acf label{display:block;color:var(--m);font-weight:600;margin-bottom:5px}.acf input{width:100%}
+.acf .er{color:var(--r);font-size:12px;min-height:16px;margin-top:4px}
+.acb{display:flex;gap:12px;align-items:center;margin-top:8px}.acb .ok{color:var(--g);font-weight:600}
+.auth-screen{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 85% -10%,var(--glow) 0,transparent 60%),var(--bg)}
+.auth-card{width:min(440px,100%);padding:28px;background:linear-gradient(180deg,var(--s),var(--s3));border:1px solid var(--b);border-radius:22px;box-shadow:0 24px 80px #0005}
+.auth-brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;margin-bottom:24px}
+.auth-card h1{font-size:25px;padding:0}.auth-card p{color:var(--m)}.auth-card label{display:block;color:var(--m);font-weight:600;margin:16px 0 5px}.auth-card input{width:100%;padding:12px}.auth-card .btn{margin-top:14px;width:100%;justify-content:center}.auth-status{min-height:22px;margin:12px 0 0!important;font-size:13px}.auth-status.err{color:var(--r)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+[data-v]:not([hidden]){animation:up .4s both}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:860px){
+.app{display:block}main{padding-bottom:96px}
+.side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;z-index:9;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--b);background:var(--navbg);backdrop-filter:blur(10px)}
+.logo{display:none}nav{flex-direction:row;overflow-x:auto;gap:2px}
+nav a{flex-direction:column;gap:2px;padding:7px 10px;font-size:10px;min-width:62px;text-align:center}nav a.on{box-shadow:none}
+.f{display:none}.sh{display:block}
+.row{grid-template-columns:1fr}.kv{font-size:26px}
+body{font-size:15.5px}h1{font-size:30px;padding-right:60px}h2{font-size:18px}
+.top{position:relative}.top.nogr{padding-top:58px}.top>div:last-child{width:100%}.tr{display:block}
+.th{position:absolute;top:0;right:0;width:48px;height:48px;border-radius:14px}.th svg{width:24px;height:24px}#reload.th{right:56px}
+.seg{display:flex;width:100%}.seg button{flex:1;padding:13px 6px;font-size:14px;white-space:nowrap}
+.cust input{flex:1;font-size:16px}
+input,select{font-size:16px;padding:12px 13px;border-radius:12px}
+.pill{padding:9px 15px;font-size:13.5px}.btn{padding:12px 18px;font-size:15px}
+.card{padding:18px}.ko{width:40px;height:40px}.ks{font-size:13px}.chip{font-size:13px;padding:3px 10px}
+.fl input,.fl select{flex:1 1 100%}
+td,th{padding:13px 10px}th{font-size:13px}
+nav{scrollbar-width:none;width:100%}nav::-webkit-scrollbar{display:none}
+nav a{flex:1 1 0;min-width:0;font-size:10px;padding:8px 2px;gap:3px;white-space:nowrap}nav a svg{width:22px;height:22px;flex:none}
+main{padding-bottom:110px}.tx-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.tx-filters label:first-child{grid-column:1/-1}}
+@media(max-width:600px){
+.card{padding:16px;border-radius:16px}
+.agenda-day{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px}
+#agendaCard,#agendaList,.agenda-list,.agenda-day,.agenda-events,.agenda-event{min-width:0;max-width:100%}
+.agenda-event{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:5px 8px}
+.agenda-kind{grid-column:1;grid-row:1;justify-self:start;max-width:100%}
+.agenda-copy{grid-column:1/-1;grid-row:2;width:100%}
+.agenda-time{grid-column:2;grid-row:1;align-self:center}
+.agenda-name,.agenda-detail{overflow-wrap:anywhere}
+.gg{grid-template-columns:minmax(0,1fr)}
+.acf{grid-template-columns:minmax(0,1fr)}
+.tx-filters{grid-template-columns:minmax(0,1fr)}.tx-filters label:first-child{grid-column:auto}
+.tx-result-row{align-items:stretch}.tx-result-row .btn{justify-content:center}
+dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;padding:20px}
+.dlg-actions{flex-wrap:wrap}.dlg-actions .btn{flex:1 1 130px;justify-content:center}
+nav a{padding:8px 1px;font-size:9.5px}
+nav a svg{width:21px;height:21px}
+.tx-table{overflow:visible;margin-top:8px}
+.tx-table table{display:block;width:100%;min-width:0}
+.tx-table thead{display:none}
+.tx-table tbody{display:block;width:100%}
+.tx-table tbody tr{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 10px;padding:12px 0;border-top:1px solid var(--b)}
+.tx-table tbody tr:hover td{background:transparent}
+.tx-table tbody td{display:block;min-width:0;padding:0;border:0}
+.tx-table tbody td:nth-child(1){grid-column:1;grid-row:2;color:var(--m);font-size:12px}
+.tx-table tbody td:nth-child(2){grid-column:1;grid-row:1;font-weight:700;overflow-wrap:anywhere}
+.tx-table tbody td:nth-child(3){grid-column:2;grid-row:2;text-align:right;color:var(--m);font-size:12px}
+.tx-table tbody td:nth-child(4){grid-column:2;grid-row:1;align-self:center;font-size:14px}
+.tx-table.tx-editable tbody tr{grid-template-rows:auto auto auto}
+.tx-table.tx-editable tbody td:nth-child(5){grid-column:1/-1;grid-row:3;justify-self:end}
+}
+</style></head><body>
+<section class="auth-screen" id="bootScreen" role="status" aria-live="polite">
+<div class="auth-card"><div class="auth-brand"><span class="brand-crop"><img src="./nexzap-logo.png" alt=""></span>NexZap</div><p class="auth-status">Verificando seu acesso seguro…</p></div>
+</section>
+<section class="auth-screen" id="authScreen" aria-labelledby="authTitle" hidden>
+<div class="auth-card">
+<div class="auth-brand"><span class="brand-crop"><img src="./nexzap-logo.png" alt=""></span>NexZap</div>
+<h1 id="authTitle">Acesse seu painel</h1>
+<p>Entre com o e-mail usado na compra e confirme o código que vamos enviar.</p>
+<form id="authEmailForm">
+<label for="loginEmail">E-mail da compra</label><input id="loginEmail" type="email" autocomplete="email" required>
+<button class="btn" id="sendCode" type="submit">Enviar código</button>
+</form>
+<form id="authCodeForm" hidden>
+<label for="loginCode">Código recebido por e-mail</label><input id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+<button class="btn" id="verifyCode" type="submit">Entrar no painel</button>
+</form>
+<p class="auth-status" id="authStatus" role="status" aria-live="polite">Carregando acesso seguro…</p>
+</div>
+</section>
+<div class="app" id="app" hidden>
+<aside class="side" id="side"></aside>
+<main>
+<header class="top">
+<div id="gr"><h1>Olá<span id="nm"></span></h1><p class="mut" id="sub">Aqui está um resumo da sua vida financeira.</p></div>
+<div><div class="tr"><div class="seg" id="seg"><button data-p="cur">Mês atual</button><button data-p="prev">Mês anterior</button><button data-p="custom">Personalizado</button></div><button class="th" id="reload" type="button" aria-label="Recarregar painel" title="Recarregar painel"></button><button class="th" id="th" type="button"></button></div>
+<div class="cust" id="cust" hidden><input type="date" id="da" aria-label="Data inicial"><input type="date" id="db" aria-label="Data final"></div></div>
+</header>
+<section data-v="visao" class="g4" id="kpis"></section>
+<section data-v="visao" class="card">
+<div class="ch"><h2>Movimentação financeira</h2>
+<div class="tg"><div class="seg" id="cm"><button data-m="d">Diário</button><button data-m="w" class="on">Semanal</button><button data-m="m">Mensal</button></div>
+<button class="pill on" data-s="i"><span class="dot" style="background:var(--g)"></span>Receitas</button>
+<button class="pill on" data-s="e"><span class="dot" style="background:var(--r)"></span>Despesas</button>
+<button class="pill" id="cmp">Comparar com anterior</button></div></div>
+<div id="cw"><svg id="svg" viewBox="0 0 640 250" role="img" aria-label="Gráfico de receitas e despesas"></svg><div id="tip" hidden></div></div>
+</section>
+<section data-v="visao" class="card" id="agendaCard"><div class="ch"><div><h2>Agenda dos próximos dias</h2><p class="mut">Tarefas, lembretes e vencimentos em ordem de data.</p></div><span class="chip" id="agendaCount">Próximos 7 dias</span></div><div id="agendaList" aria-live="polite"></div></section>
+<section data-v="visao" class="card" id="alertsCard"><div class="ch"><div><h2>Avisos</h2><p class="mut">Limites perto do teto e tarefas atrasadas.</p></div><span class="chip" id="alertsCount">Tudo em dia</span></div><div id="alertsList" aria-live="polite"></div></section>
+<section data-v="visao" class="card" id="txc"><div class="ch"><div><h2>Últimas movimentações</h2><p class="mut">Registros que o bot salvou na sua conta.</p></div><button class="btn gh" id="txAll" type="button">Ver todas</button></div><div id="txlist"></div></section>
+<section data-v="visao" class="card" id="savingsc"><div class="ch"><div><h2>Reservas</h2><p class="mut">Depósitos e retiradas registrados pelo bot.</p></div><div class="big" id="savingsTotal">R$ 0,00</div></div><div id="savingsList"></div></section>
+<div class="row">
+<section data-v="visao" class="card" id="catc"><h2 style="margin-bottom:14px">Para onde seu dinheiro está indo</h2><div class="dn2" id="cats"></div></section>
+<section data-v="visao" class="card"><h2>Insights do NexZap</h2><div id="ins"></div></section>
+</div>
+<section data-v="movimentacoes" class="card" id="alltxc">
+<div class="ch"><div><h2>Todas as movimentações</h2><p class="mut">Pesquise e filtre seus registros por período, categoria ou tipo.</p></div><button class="btn gh" id="txBack" type="button">Voltar</button></div>
+<div class="tx-filters">
+<label>Buscar<input id="allTxSearch" type="search" placeholder="Descrição ou categoria" autocomplete="off"></label>
+<label>Categoria<select id="allTxCategory"><option value="">Todas as categorias</option></select></label>
+<label>Tipo<select id="allTxType"><option value="all">Receitas e despesas</option><option value="in">Receitas</option><option value="out">Despesas</option></select></label>
+<label>De<input id="allTxFrom" type="date"></label>
+<label>Até<input id="allTxTo" type="date"></label>
+</div>
+<p class="auth-status" id="allTxError" role="status" aria-live="polite"></p>
+<div class="tx-result-row"><p class="tx-results" id="allTxSummary" aria-live="polite"></p><button class="btn gh" id="allTxClear" type="button">Limpar filtros</button></div>
+<div id="allTxList"></div>
+</section>
+<section data-v="tarefas" class="card task-hero" id="taskc"></section>
+<section data-v="planejamento" id="budc"></section>
+<section data-v="metas" id="goalc"></section>
+<section data-v="contas_mensais" id="billc"></section>
+<section data-v="conta" class="card" id="accc">
+<div class="ah"><div class="av" id="av" aria-hidden="true">?</div><div><h2>Minha conta</h2><p class="mut">Seus dados de contato e o nome que aparece no painel.</p></div></div>
+<div class="acf">
+<div><label for="an">Nome de usuário</label><input id="an" maxlength="40" autocomplete="nickname" readonly></div>
+<div><label for="ae">E-mail da compra</label><input id="ae" type="email" inputmode="email" autocomplete="email" readonly><div class="er" id="ee"></div></div>
+<div><label for="at">Telefone vinculado ao bot</label><input id="at" type="tel" inputmode="tel" autocomplete="tel-national" readonly><div class="er" id="et"></div></div>
+</div>
+<div class="acb"><button class="btn gh" id="asv" type="button">Sair da conta</button><span class="ok" id="am" role="status" aria-live="polite"></span></div>
+</section>
+</main></div>
+<dialog id="txEditDialog" aria-labelledby="txEditTitle">
+<form id="txEditForm">
+<h2 id="txEditTitle">Editar movimentação</h2>
+<p class="mut">Corrija o valor, a descrição ou a categoria deste registro.</p>
+<label for="txEditAmount">Valor (R$)</label><input id="txEditAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+<label for="txEditDescription">Descrição</label><input id="txEditDescription" type="text" maxlength="160" autocomplete="off" required>
+<label for="txEditCategory">Categoria</label><input id="txEditCategory" type="text" maxlength="80" list="txEditCategoryOptions" autocomplete="off" required><datalist id="txEditCategoryOptions"></datalist><p class="mut" id="txEditCategoryHelp"></p>
+<p class="auth-status" id="txEditStatus" role="status" aria-live="polite"></p>
+<div class="dlg-actions"><button class="btn gh" id="txEditCancel" type="button">Cancelar</button><button class="btn" id="txEditSave" type="submit">Salvar alterações</button></div>
+</form>
+</dialog>
+<dialog id="budgetDialog" aria-labelledby="budgetTitle">
+<form id="budgetForm">
+<h2 id="budgetTitle">Definir limite</h2>
+<p class="mut">Escolha o nome, o período e o valor máximo do limite.</p>
+<label for="budgetCategory">Nome da categoria</label><input id="budgetCategory" type="text" maxlength="50" list="budgetCategoryOptions" placeholder="Ex.: Pets, Estudos" autocomplete="off" required><datalist id="budgetCategoryOptions"></datalist>
+<label for="budgetPeriod">Período do limite</label><select id="budgetPeriod" required><option value="dia">Diário</option><option value="semana">Semanal</option><option value="mes">Mensal</option></select>
+<label for="budgetAmount">Valor máximo (R$)</label><input id="budgetAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 500,00" required>
+<p class="auth-status" id="budgetStatus" role="status" aria-live="polite"></p>
+<div class="dlg-actions"><button class="btn gh" id="budgetCancel" type="button">Cancelar</button><button class="btn" id="budgetSave" type="submit">Salvar limite</button></div>
+</form>
+</dialog>
+<dialog id="budgetDeleteDialog" aria-labelledby="budgetDeleteTitle"><form id="budgetDeleteForm"><h2 id="budgetDeleteTitle">Excluir limite</h2><p class="mut">Deseja excluir todos os limites da categoria <b id="budgetDeleteCategory"></b>?</p><p class="auth-status" id="budgetDeleteStatus" role="status" aria-live="polite"></p><div class="dlg-actions"><button class="btn gh" id="budgetDeleteCancel" type="button">Cancelar</button><button class="btn danger" id="budgetDeleteSubmit" type="submit">Excluir limites</button></div></form></dialog>
+<dialog id="goalDialog" aria-labelledby="goalTitle">
+<form id="goalForm">
+<h2 id="goalTitle">Criar meta financeira</h2>
+<p class="mut" id="goalDescription">Escolha um nome e o valor que deseja alcançar.</p>
+<label for="goalName">Nome da meta</label><input id="goalName" type="text" maxlength="80" placeholder="Ex.: Viagem, carro novo" autocomplete="off" required>
+<label for="goalAmount">Valor total da meta (R$)</label><input id="goalAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 5000" required>
+<label for="goalDate">Prazo (opcional)</label><input id="goalDate" type="date">
+<p class="auth-status" id="goalStatus" role="status" aria-live="polite"></p>
+<div class="dlg-actions"><button class="btn gh" id="goalCancel" type="button">Cancelar</button><button class="btn" id="goalSave" type="submit">Salvar meta</button></div>
+</form>
+</dialog>
+<dialog id="goalDeleteDialog" aria-labelledby="goalDeleteTitle">
+<form id="goalDeleteForm">
+<h2 id="goalDeleteTitle">Excluir meta</h2>
+<p class="mut">Tem certeza que deseja apagar a meta <b id="goalDeleteName"></b>? Os depósitos vinculados a ela também serão excluídos.</p>
+<p class="auth-status" id="goalDeleteStatus" role="status" aria-live="polite"></p>
+<div class="dlg-actions"><button class="btn gh" id="goalDeleteCancel" type="button">Cancelar</button><button class="btn danger" id="goalDeleteSubmit" type="submit">Excluir meta</button></div>
+</form>
+</dialog>
+<dialog id="billDialog" aria-labelledby="billTitle">
+<form id="billForm">
+<h2 id="billTitle">Cadastrar conta mensal</h2>
+<p class="mut" id="billDescription">Informe os dados da conta para receber os lembretes pelo NexZap.</p>
+<label for="billName">Nome da conta</label><input id="billName" type="text" maxlength="80" placeholder="Ex.: Internet, aluguel, academia" autocomplete="off" required>
+<label for="billDueDay">Dia do vencimento</label><input id="billDueDay" type="number" min="1" max="31" step="1" inputmode="numeric" placeholder="Ex.: 10" required>
+<label for="billType">Tipo da conta</label><select id="billType" required><option value="fixa">Fixa</option><option value="variavel">Variável</option></select>
+<label for="billAmount" id="billAmountLabel">Valor (R$)</label><input id="billAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 150,00" required>
+<p class="auth-status" id="billStatus" role="status" aria-live="polite"></p>
+<div class="dlg-actions"><button class="btn gh" id="billCancel" type="button">Cancelar</button><button class="btn" id="billSave" type="submit">Salvar conta</button></div>
+</form>
+</dialog>
+<dialog id="billDeleteDialog" aria-labelledby="billDeleteTitle"><form id="billDeleteForm"><h2 id="billDeleteTitle">Apagar conta mensal</h2><p class="mut">Apagar <b id="billDeleteName"></b>? Os próximos lembretes dessa conta deixarão de ser enviados pelo bot.</p><p class="auth-status" id="billDeleteStatus" role="status" aria-live="polite"></p><div class="dlg-actions"><button class="btn gh" id="billDeleteCancel" type="button">Cancelar</button><button class="btn danger" id="billDeleteSubmit" type="submit">Apagar conta</button></div></form></dialog>
+<dialog id="reminderDialog" aria-labelledby="reminderTitle"><form id="reminderForm"><h2 id="reminderTitle">Novo lembrete</h2><p class="mut" id="reminderDescription">Crie um lembrete para o NexZap avisar você pelo WhatsApp.</p><label for="reminderText">O que você quer lembrar?</label><input id="reminderText" type="text" maxlength="200" placeholder="Ex.: Tomar remédio" required><label for="reminderRecurrence">Repetição</label><select id="reminderRecurrence"><option value="none">Uma vez</option><option value="weekly">Toda semana</option><option value="monthly">Todo mês</option></select><div id="reminderDateGroup"><label for="reminderDate">Data</label><input id="reminderDate" type="date" required></div><div id="reminderWeekdayGroup" hidden><label for="reminderWeekday">Dia da semana</label><select id="reminderWeekday"><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option><option value="7">Domingo</option></select></div><div id="reminderDayGroup" hidden><label for="reminderDay">Dia do mês</label><input id="reminderDay" type="number" min="1" max="31" step="1" inputmode="numeric" placeholder="Ex.: 10"></div><label for="reminderTime">Horário do aviso (opcional)</label><input id="reminderTime" type="time"><p class="mut" id="reminderTimeHelp">Sem horário, o lembrete fica registrado sem aviso automático.</p><p class="auth-status" id="reminderStatus" role="status" aria-live="polite"></p><div class="dlg-actions"><button class="btn gh" id="reminderCancel" type="button">Cancelar</button><button class="btn" id="reminderSave" type="submit">Salvar lembrete</button></div></form></dialog>
+<dialog id="reminderDeleteDialog" aria-labelledby="reminderDeleteTitle"><form id="reminderDeleteForm"><h2 id="reminderDeleteTitle">Apagar lembrete</h2><p class="mut">Apagar <b id="reminderDeleteName"></b>? O NexZap deixará de enviar esse aviso.</p><p class="auth-status" id="reminderDeleteStatus" role="status" aria-live="polite"></p><div class="dlg-actions"><button class="btn gh" id="reminderDeleteCancel" type="button">Cancelar</button><button class="btn danger" id="reminderDeleteSubmit" type="submit">Apagar lembrete</button></div></form></dialog>
+<dialog id="taskDialog" aria-labelledby="taskDialogTitle"><form id="taskForm"><h2 id="taskDialogTitle">Nova tarefa</h2><p class="mut">Organize o que você precisa fazer e acompanhe seu progresso.</p><label for="taskTitleInput">Nome da tarefa</label><input id="taskTitleInput" type="text" maxlength="200" placeholder="Ex.: Levar o carro para revisão" required><label for="taskDueDate">Prazo (opcional)</label><input id="taskDueDate" type="date"><label for="taskRecurrence">Repetição</label><select id="taskRecurrence"><option value="none">Não se repete</option><option value="daily">Todo dia</option><option value="weekly">Toda semana</option><option value="monthly">Todo mês</option></select><div id="taskRecurrenceDayWrap" hidden><label id="taskRecurrenceDayLabel" for="taskRecurrenceDay">Dia da repetição</label><input id="taskRecurrenceDay" type="number" min="1" max="31" step="1" inputmode="numeric" value="1"></div><p class="auth-status" id="taskStatus" role="status" aria-live="polite"></p><div class="dlg-actions"><button class="btn gh" id="taskCancel" type="button">Cancelar</button><button class="btn" id="taskSave" type="submit">Criar tarefa</button></div></form></dialog>
+<dialog id="taskDeleteDialog" aria-labelledby="taskDeleteTitle"><form id="taskDeleteForm"><h2 id="taskDeleteTitle">Apagar tarefa</h2><p class="mut">Deseja apagar <b id="taskDeleteName"></b>? Essa ação remove a tarefa da sua lista.</p><p class="auth-status" id="taskDeleteStatus" role="status" aria-live="polite"></p><div class="dlg-actions"><button class="btn gh" id="taskDeleteCancel" type="button">Cancelar</button><button class="btn danger" id="taskDeleteSubmit" type="submit">Apagar tarefa</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./painel-config.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',swap:'M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4',pie:'M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z',cal:'M3 5h18v16H3zM16 3v4M8 3v4M3 10h18',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',check:'M5 12l4 4L19 6',bars:'M18 20V10M12 20V4M6 20v-6',sliders:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',wallet:'M20 12V8H6a2 2 0 0 1 0-4h12v4M4 6v12a2 2 0 0 0 2 2h14v-4M18 12a2 2 0 0 0 0 4h4v-4z',up:'M12 19V5M5 12l7-7 7 7',down:'M12 5v14M19 12l-7 7-7-7',usd:'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',plus:'M12 5v14M5 12h14',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',alert:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',bolt:'M13 2L3 14h8l-1 8 10-12h-8z',moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${I[n]}"/></svg>`;
+const NAV=[['visao','Visão geral','Visão','grid'],['tarefas','Tarefas','Tarefas','check'],['planejamento','Planejamento mensal','Planejar','cal'],['metas','Metas financeiras','Metas','target'],['contas_mensais','Conta mensal','Mensal','wallet'],['conta','Conta','Conta','user']];
+$('#side').innerHTML=`<div class="logo"><span class="brand-crop"><img src="./nexzap-logo.png" alt=""></span>NexZap</div><nav>`+NAV.map(n=>`<a href="#${n[0]}" role="button" data-n="${n[0]}">${ic(n[3])}<span class="f">${n[1]}</span><span class="sh">${n[2]}</span></a>`).join('')+'</nav>';
+const CC={'Alimentação':'#22e07a','Transporte':'#38bdf8','Moradia':'#a78bfa','Compras':'#f472b6','Lazer':'#fbbf24','Saúde':'#fb7185','Assinaturas':'#2dd4bf','Contas':'#94a3b8','Outros':'#64748b','Receitas':'#22e07a'};
+// ---------- dados de demonstração (gerados em relação à data de hoje) ----------
+const TODAY=new Date();TODAY.setHours(12,0,0,0);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const TX=[];
+function sortTransactionsNewestFirst(items){return items.sort((a,b)=>{const byDate=String(b.d||'').localeCompare(String(a.d||''));if(byDate)return byDate;const ta=Date.parse(a.createdAt||''),tb=Date.parse(b.createdAt||'');if(Number.isFinite(ta)&&Number.isFinite(tb)&&ta!==tb)return tb-ta;const ia=Number(a.id),ib=Number(b.id);return a.id!=null&&a.id!==''&&b.id!=null&&b.id!==''&&Number.isFinite(ia)&&Number.isFinite(ib)?ib-ia:0})}
+function transactionKey(t){if(t.id!=null&&t.id!=='')return'id:'+String(t.source||'')+':'+String(t.id);const value=JSON.stringify([t.d||'',t.createdAt||'',t.n||'',t.c||'',t.t||'',Number(t.v)||0]);let hash=2166136261;for(let i=0;i<value.length;i++)hash=Math.imul(hash^value.charCodeAt(i),16777619);return'tx:'+((hash>>>0).toString(36))}
+function txOrderStorageKey(){const value=ACC.email.toLowerCase();let hash=2166136261;for(let i=0;i<value.length;i++)hash=Math.imul(hash^value.charCodeAt(i),16777619);return'nz-tx-order-'+((hash>>>0).toString(36))}
+// Mantém a ordem já exibida e coloca novos registros no início, mesmo no mesmo dia.
+function applyTransactionOrder(items){let previous=TX.map(transactionKey);try{if(!previous.length){const saved=JSON.parse(sessionStorage.getItem(txOrderStorageKey())||'[]');if(Array.isArray(saved))previous=saved}}catch(e){}
+const remaining=new Map();previous.forEach(key=>remaining.set(key,(remaining.get(key)||0)+1));const queues=new Map();items.forEach(item=>{const key=transactionKey(item);if(!queues.has(key))queues.set(key,[]);queues.get(key).push(item)});const fresh=[];items.forEach(item=>{const key=transactionKey(item),count=remaining.get(key)||0;if(count)remaining.set(key,count-1);else fresh.push(item)});const kept=[];previous.forEach(key=>{const queue=queues.get(key);if(queue&&queue.length)kept.push(queue.shift())});const ordered=previous.length?[...sortTransactionsNewestFirst(fresh),...kept]:sortTransactionsNewestFirst(items.slice());TX.splice(0,TX.length,...ordered);try{sessionStorage.setItem(txOrderStorageKey(),JSON.stringify(TX.map(transactionKey)))}catch(e){}}
+const LIM=Object.assign(Object.create(null),{'Alimentação':0,'Transporte':0,'Moradia':0,'Compras':0,'Lazer':0,'Saúde':0,'Assinaturas':0,'Contas':0});const DEFAULT_LIMIT_CATEGORIES=new Set(Object.keys(LIM));
+const GOALS=[];
+const SAVINGS=[];
+const MONTHLY_BILLS=[];
+let MONTHLY_BILLS_ERROR='';
+let TRANSACTIONS_ERROR='';
+const REMINDERS=[];
+let REMINDERS_ERROR='';
+const TASKS=[];
+let TASKS_ERROR='';
+// ---------- estado e utilitários ----------
+let P='cur',CUS={a:iso(new Date(TODAY.getFullYear(),TODAY.getMonth(),1)),b:iso(TODAY)},view='visao',CF='',CM='w',SH={i:1,e:1},CMP=0,CD=[],G=null,NAME='';
+const inR=(t,r)=>t.d>=iso(r[0])&&t.d<=iso(r[1]);
+const S=(l,t)=>l.filter(x=>x.t===t).reduce((a,x)=>a+x.v,0);
+const pc=(a,b)=>b?(a-b)/Math.abs(b)*100:null;
+const by=l=>{const m=Object.create(null);l.filter(t=>t.t==='out').forEach(t=>{const c=t.c||'Outros';m[c]=(m[c]||0)+t.v});return m};
+function range(){const y=TODAY.getFullYear(),m=TODAY.getMonth();if(P==='cur')return[new Date(y,m,1,12),TODAY];if(P==='prev')return[new Date(y,m-1,1,12),new Date(y,m,0,12)];
+let a=new Date(CUS.a+'T12:00'),b=new Date(CUS.b+'T12:00');return a>b?[b,a]:[a,b]}
+function prior(r){const[a,b]=r;if(P==='custom'){const n=Math.round((b-a)/864e5)+1;return[addD(a,-n),addD(a,-1)]}
+return[new Date(a.getFullYear(),a.getMonth()-1,1,12),P==='prev'?new Date(b.getFullYear(),b.getMonth(),0,12):new Date(b.getFullYear(),b.getMonth()-1,b.getDate(),12)]}
+let cur=[],prv=[];
+function render(){const r=range();cur=TX.filter(t=>inR(t,r));prv=TX.filter(t=>inR(t,prior(r)));kpis();drawChart();transactions();syncAllTxCategories();allTransactions();savings();cats();tasks();agenda();alerts();ins();budgets()}
+// ---------- cartões ----------
+function chip(d,dir,u='%'){if(d===null)return'<span class="chip">sem comparação</span>';return`<span class="chip ${d*dir>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(u==='%'?0:1).replace('.',',')}${u}</span> <span class="ks">vs. período anterior</span>`}
+function kpis(){const i=S(cur,'in'),e=S(cur,'out'),b=i-e,pi=S(prv,'in'),pe=S(prv,'out'),pb=pi-pe,sv=i?Math.max(b,0)/i*100:0,reserveTotal=SAVINGS.reduce((sum,item)=>sum+item.amount,0);
+const K=[['Saldo do mês',brl(b),'wallet',chip(pc(b,pb),1),'Entradas menos saídas'],['Receitas',brl(i),'down',chip(pc(i,pi),1),'Dinheiro recebido'],['Despesas',brl(e),'up',chip(pc(e,pe),-1),'Dinheiro gasto'],['Economia',brl(reserveTotal),'usd',`<span class="chip ${sv>0?'up':''}">${sv.toFixed(1).replace('.',',')}% da receita neste mês</span>`,'Total guardado nas reservas']];
+$('#kpis').innerHTML=K.map(k=>`<div class="card kpi"><div class="kh">${k[0]}<span class="ko">${ic(k[2])}</span></div><div class="kv">${k[1]}</div><div class="ks" style="margin-bottom:6px">${k[4]}</div>${k[3]}</div>`).join('')}
+function transactions(){
+  const rows=TX.slice(0,8);
+ $('#txlist').innerHTML=transactionTable(rows,'Nenhuma movimentação registrada pelo bot ainda.');
+}
+function transactionTable(rows,emptyMessage,editable=false){
+ if(!rows.length)return `<p class="mut">${emptyMessage}</p>`;
+ return '<div class="tw tx-table'+(editable?' tx-editable':'')+'"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th style="text-align:right">Valor</th>'+(editable?'<th>Editar</th>':'')+'</tr></thead><tbody>'+rows.map(t=>{
+  const date=new Date(String(t.d||'')+'T12:00:00'),label=Number.isNaN(date.getTime())?esc(t.d||''):date.toLocaleDateString('pt-BR');
+  const kind=t.t==='in'?'in':'out',sign=kind==='in'?'+':'−';
+  const txIndex=TX.indexOf(t),canEdit=t.id!=null&&['expense','income'].includes(t.source);
+  return `<tr><td>${label}</td><td>${esc(t.n||'Movimentação')}</td><td>${esc(t.c||'Outros')}</td><td class="v ${kind}">${sign} ${brl(t.v)}</td>${editable?`<td class="tx-edit-cell"><button class="budget-action" type="button" data-tx-edit="${txIndex}" ${canEdit?'':'disabled title="Disponível após ativar a edição no Supabase"'}>Editar</button></td>`:''}</tr>`
+ }).join('')+'</tbody></table></div>';
+}
+function syncAllTxCategories(){
+ const select=$('#allTxCategory'),selected=select.value;
+ const categories=[...new Set(TX.map(t=>String(t.c||'Outros'))) ].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ select.innerHTML='<option value="">Todas as categorias</option>'+categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ $('#txEditCategoryOptions').innerHTML=categories.map(c=>`<option value="${esc(c)}"></option>`).join('');
+ if(categories.includes(selected))select.value=selected;
+}
+function allTransactions(){
+ const query=String($('#allTxSearch').value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+ const category=$('#allTxCategory').value,type=$('#allTxType').value,from=$('#allTxFrom').value,to=$('#allTxTo').value;
+ const rows=TX.filter(t=>{
+  const description=String(t.n||'Movimentação'),cat=String(t.c||'Outros'),searchable=`${description} ${cat}`.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+  return(!query||searchable.includes(query))&&(!category||cat===category)&&(type==='all'||t.t===type)&&(!from||String(t.d||'')>=from)&&(!to||String(t.d||'')<=to);
+ });
+ const incomes=rows.filter(t=>t.t==='in').reduce((sum,t)=>sum+t.v,0),expenses=rows.filter(t=>t.t==='out').reduce((sum,t)=>sum+t.v,0);
+ $('#allTxError').textContent=TRANSACTIONS_ERROR?'A edição precisa ser habilitada no Supabase antes de alterar uma movimentação.':'';
+ $('#allTxError').classList.toggle('err',!!TRANSACTIONS_ERROR);
+ $('#allTxSummary').textContent=`${rows.length} ${rows.length===1?'movimentação encontrada':'movimentações encontradas'} · Receitas ${brl(incomes)} · Despesas ${brl(expenses)}`;
+ $('#allTxList').innerHTML=transactionTable(rows,TX.length?'Nenhuma movimentação encontrada com esses filtros.':'Nenhuma movimentação registrada ainda.',true);
+}
+function openTransactionEdit(index){
+ const tx=TX[index],dialog=$('#txEditDialog');
+ if(!tx||tx.id==null||!['expense','income'].includes(tx.source))return;
+ dialog.dataset.index=String(index);$('#txEditAmount').value=Number(tx.v||0).toFixed(2);$('#txEditDescription').value=tx.n||'';$('#txEditCategory').value=tx.c||'';
+ const categoryLocked=tx.source==='expense'&&tx.t==='in';$('#txEditCategory').readOnly=categoryLocked;$('#txEditCategoryHelp').textContent=categoryLocked?'Esta entrada é identificada como receita pela categoria; a categoria fica fixa para manter o lançamento como receita.':'Escolha uma categoria existente ou digite uma nova.';
+ $('#txEditStatus').textContent='';$('#txEditStatus').classList.remove('err');dialog.showModal();$('#txEditDescription').focus();
+}
+$('#txAll').addEventListener('click',()=>{location.hash='movimentacoes'});
+$('#txBack').addEventListener('click',()=>{location.hash='visao'});
+$('#allTxSearch').addEventListener('input',allTransactions);
+['allTxCategory','allTxType','allTxFrom','allTxTo'].forEach(id=>$('#'+id).addEventListener('change',allTransactions));
+$('#allTxClear').addEventListener('click',()=>{$('#allTxSearch').value='';$('#allTxCategory').value='';$('#allTxType').value='all';$('#allTxFrom').value='';$('#allTxTo').value='';allTransactions()});
+$('#allTxList').addEventListener('click',e=>{const button=e.target.closest('[data-tx-edit]');if(button&&!button.disabled)openTransactionEdit(Number(button.dataset.txEdit))});
+$('#txEditCancel').addEventListener('click',()=>$('#txEditDialog').close());
+$('#txEditForm').addEventListener('submit',async e=>{
+ e.preventDefault();const dialog=$('#txEditDialog'),index=Number(dialog.dataset.index),tx=TX[index],amount=Number($('#txEditAmount').value),description=$('#txEditDescription').value.trim(),category=$('#txEditCategory').value.trim(),status=$('#txEditStatus'),save=$('#txEditSave');
+ if(!tx||tx.id==null||!['expense','income'].includes(tx.source)){status.textContent='Não consegui identificar esta movimentação. Atualize o painel e tente novamente.';status.classList.add('err');return}
+ if(!Number.isFinite(amount)||amount<=0||!description||description.length>160||!category||category.length>80){status.textContent='Informe um valor maior que zero, uma descrição e uma categoria válidas.';status.classList.add('err');return}
+ const normalizedCategory=category.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(tx.source==='expense'&&tx.t==='out'&&['receita','receitas'].includes(normalizedCategory)){status.textContent='“Receita” mudaria este gasto para uma entrada. Escolha outra categoria para manter o tipo do lançamento.';status.classList.add('err');return}
+ if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para salvar.';status.classList.add('err');return}
+ save.disabled=true;save.textContent='Salvando…';status.textContent='';
+ try{
+  const{data,error}=await panelSupabase.rpc('panel_update_transaction',{p_transaction_id:tx.id,p_source:tx.source,p_description:description,p_category:category,p_amount:amount});
+  if(error)throw error;if(data&&data.success===false)throw new Error(data.message||'Não foi possível atualizar esta movimentação.');
+  tx.n=description;tx.c=String(data&&data.category||category);tx.v=Number(data&&data.amount!=null?data.amount:amount);dialog.close();render();await refreshPanel();
+ }catch(error){console.error('Falha ao editar movimentação',error);status.textContent='Não foi possível salvar. Confira se as funções de movimentação foram atualizadas no Supabase.'+(error&&error.message?' Detalhe: '+error.message:'');status.classList.add('err')}
+ finally{save.disabled=false;save.textContent='Salvar alterações'}
+});
+function savings(){
+ const total=SAVINGS.reduce((sum,item)=>sum+item.amount,0);
+ $('#savingsTotal').textContent=brl(total);
+ if(!SAVINGS.length){$('#savingsList').innerHTML='<p class="mut">Nenhuma reserva registrada pelo bot ainda.</p>';return}
+ $('#savingsList').innerHTML='<div class="fl">'+SAVINGS.map(item=>`<span class="chip ${item.amount<0?'dn':'up'}">${esc(item.note||'Movimentação')} · ${item.amount<0?'−':'+'} ${brl(Math.abs(item.amount))}</span>`).join('')+'</div>';
+}
+function cats(){
+ const m=by(cur),entries=Object.entries(m).sort((a,b)=>b[1]-a[1]),total=entries.reduce((sum,item)=>sum+item[1],0);
+ if(!total){$('#cats').innerHTML='<p class="mut">Nenhuma despesa neste período.</p>';return}
+ const radius=70,circumference=2*Math.PI*radius;let offset=0;
+ const segments=entries.map(([category,value])=>{const length=value/total*circumference,color=CC[category]||'var(--bl)',segment=`<circle class="seg2 ${CF&&CF!==category?'dim':''}" data-c="${esc(category)}" cx="90" cy="90" r="${radius}" fill="none" stroke="${color}" stroke-width="22" stroke-dasharray="${Math.max(length-2,0)} ${circumference}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)"/>`;offset+=length;return segment}).join('');
+ const center=CF&&m[CF]!=null?[CF,m[CF]]:['Despesas',total];
+ $('#cats').innerHTML=`<svg viewBox="0 0 180 180" role="img" aria-label="Gráfico de despesas por categoria">${segments}<text x="90" y="86" text-anchor="middle" fill="var(--m)" font-size="11">${esc(center[0])}</text><text x="90" y="105" text-anchor="middle" fill="var(--t)" font-size="14" font-weight="800">${brl(center[1])}</text></svg><div class="cl">`+entries.map(([category,value])=>{const color=CC[category]||'var(--bl)';return `<div class="ci ${CF===category?'on':''}" data-c="${esc(category)}"><div><span><span class="dot" style="background:${color}"></span>${esc(category)}</span><span>${brl(value)} <small>${(value/total*100).toFixed(0)}%</small></span></div><div class="bar"><i style="width:${value/total*100}%;background:${color}"></i></div></div>`}).join('')+'</div>';
+}
+$('#catc').addEventListener('click',e=>{const item=e.target.closest('[data-c]');if(!item)return;CF=CF===item.dataset.c?'':item.dataset.c;cats()});
+function taskShape(task){
+ const raw=task&&typeof task==='object'?task:{};
+ const id=String(raw.id??raw.task_id??'');
+ const title=String(raw.title||raw.task||raw.task_name||raw.text||raw.description||raw.name||'Tarefa sem título');
+ const due=String(raw.due_date||raw.deadline||raw.task_date||raw.reminder_date||raw.date||'').slice(0,10);
+ const status=String(raw.status||raw.state||'').toLowerCase();
+ const completed=[raw.completed,raw.is_completed,raw.done,raw.is_done].some(v=>v===true||v==='true'||v===1||v==='1')||Boolean(raw.completed_at)||['done','completed','complete','concluida','concluída','finalizada','finalizado'].includes(status);
+ const recurrence=String(raw.recurrence||'none').toLowerCase();
+ const recurrenceDay=Number(raw.recurrence_day)||0;
+ let repeat='';
+ if(recurrence==='daily')repeat='Todo dia';
+ else if(recurrence==='weekly')repeat=recurrenceDay?`Toda semana · dia ${recurrenceDay}`:'Toda semana';
+ else if(recurrence==='monthly')repeat=recurrenceDay?`Todo mês · dia ${recurrenceDay}`:'Todo mês';
+ if(recurrence==='weekly'&&recurrenceDay){const days=['','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado','domingo'];repeat=`Toda ${days[recurrenceDay]||'semana'}`}
+ return {id,title,due,completed,repeat,recurrence,recurrenceDay,created:String(raw.created_at||raw.createdAt||''),raw};
+}
+function agendaDate(value){if(!value)return null;const match=String(value).slice(0,10).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!match)return null;const date=new Date(Number(match[1]),Number(match[2])-1,Number(match[3]),12);return Number.isNaN(date.getTime())?null:date}
+function agendaWeekday(date){return date.getDay()||7}
+function nextAgendaOccurrence(baseValue,recurrence,day,afterToday=false){
+ const today=iso(TODAY),base=agendaDate(baseValue),baseISO=base?iso(base):'';
+ let earliest=baseISO&&baseISO>today?baseISO:today;
+ if(afterToday&&earliest<=today)earliest=iso(addD(TODAY,1));
+ if(recurrence==='daily')return earliest;
+ const anchor=agendaDate(earliest);if(!anchor)return'';
+ if(recurrence==='weekly'){
+  const wanted=Number(day)||(base?agendaWeekday(base):agendaWeekday(anchor));
+  for(let i=0;i<7;i++){const candidate=addD(anchor,i);if(agendaWeekday(candidate)===wanted)return iso(candidate)}
+  return'';
+ }
+ if(recurrence==='monthly'){
+  const wanted=Number(day)||(base?base.getDate():anchor.getDate());
+  for(let i=0;i<13;i++){const first=new Date(anchor.getFullYear(),anchor.getMonth()+i,1,12),lastDay=new Date(first.getFullYear(),first.getMonth()+1,0,12).getDate(),candidate=new Date(first.getFullYear(),first.getMonth(),Math.min(wanted,lastDay),12);if(iso(candidate)>=earliest)return iso(candidate)}
+ }
+ return baseISO&&baseISO>=earliest?baseISO:'';
+}
+function agenda(){
+ const today=iso(TODAY),lastDay=iso(addD(TODAY,6)),events=[];
+ const addEvent=(date,type,title,detail,time='')=>{if(date&&date>=today&&date<=lastDay)events.push({date,type,title,detail,time})};
+ TASKS.map(taskShape).filter(task=>!task.completed).forEach(task=>{
+  const date=task.recurrence==='none'?(task.due&&task.due>=today?task.due:''):nextAgendaOccurrence(task.due||today,task.recurrence,task.recurrenceDay);
+  if(date)addEvent(date,'task',task.title,task.repeat||'Tarefa pendente');
+ });
+ REMINDERS.forEach(reminder=>{
+  const recurrence=String(reminder.recurrence||'none').toLowerCase(),base=String(reminder.reminder_date||'').slice(0,10);
+  if(recurrence==='none'&&reminder.sent)return;
+  const date=recurrence==='none'?(base&&base>=today?base:''):nextAgendaOccurrence(base||today,recurrence,Number(reminder.recurrence_day)||0,reminder.sent&&base<=today);
+  if(!date)return;
+  let time='';if(reminder.remind_at){const parsed=new Date(reminder.remind_at);if(!Number.isNaN(parsed.getTime()))time=parsed.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})}
+  const repeat=recurrence==='weekly'?' · Toda semana':recurrence==='monthly'?' · Todo mês':recurrence==='daily'?' · Todo dia':'';
+  addEvent(date,'reminder',reminder.text||'Lembrete',`${time?`Aviso às ${time}`:'Lembrete NexZap'}${repeat}`,time);
+ });
+ MONTHLY_BILLS.forEach(bill=>{
+  const base=String(bill.reminder_date||'').slice(0,10),day=Number(bill.due_day||bill.recurrence_day)||0;
+  const date=base&&base>=today?base:day?nextAgendaOccurrence(base||today,'monthly',day):'';
+  if(!date)return;
+  const amount=bill.bill_amount==null?'Vencimento da conta':`Vencimento · ${brl(bill.bill_amount)}`;
+  addEvent(date,'bill',bill.bill_name||bill.text||'Conta mensal',amount);
+ });
+ events.sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time)||a.type.localeCompare(b.type,'pt-BR'));
+ const unavailable=[];if(TASKS_ERROR)unavailable.push('tarefas');if(REMINDERS_ERROR)unavailable.push('lembretes');if(MONTHLY_BILLS_ERROR)unavailable.push('contas mensais');
+ $('#agendaCount').textContent=`${events.length} ${events.length===1?'item':'itens'} · 7 dias`;
+ const warning=unavailable.length?`<p class="agenda-warning" role="status">Alguns dados não puderam ser carregados: ${esc(unavailable.join(', '))}.</p>`:'';
+ if(!events.length){$('#agendaList').innerHTML=warning+'<div class="agenda-empty">Nenhuma tarefa, lembrete ou conta com data prevista nos próximos 7 dias.</div>';return}
+ const groups=new Map();events.forEach(event=>{if(!groups.has(event.date))groups.set(event.date,[]);groups.get(event.date).push(event)});
+ const content=[...groups.entries()].map(([date,items])=>{
+  const parsed=agendaDate(date),tomorrow=iso(addD(TODAY,1)),heading=date===today?'Hoje':date===tomorrow?'Amanhã':parsed.toLocaleDateString('pt-BR',{weekday:'long'}),label=parsed.toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});
+  const rows=items.map(event=>{const kind=event.type==='bill'?'Conta mensal':event.type==='reminder'?'Lembrete':'Tarefa';return `<div class="agenda-event"><span class="agenda-kind ${event.type}">${kind}</span><div class="agenda-copy"><div class="agenda-name">${esc(event.title)}</div><div class="agenda-detail">${esc(event.detail)}</div></div>${event.time?`<span class="agenda-time">${esc(event.time)}</span>`:''}</div>`}).join('');
+  return `<div class="agenda-day"><div class="agenda-date"><strong>${esc(heading)}</strong><span>${esc(label)}</span></div><div class="agenda-events">${rows}</div></div>`;
+ }).join('');
+ $('#agendaList').innerHTML=warning+`<div class="agenda-list">${content}</div>`;
+}
+function alerts(){
+ const today=iso(TODAY),notices=[],spend=spentM();
+ Object.entries(LIM).forEach(([category,rawLimit])=>{
+  const limit=Number(rawLimit)||0,spent=Number(spend[category])||0;if(limit<=0)return;
+  const percent=spent/limit*100;if(percent<80)return;
+  const exceeded=spent>limit,reached=spent===limit,remaining=Math.max(0,limit-spent),over=Math.max(0,spent-limit);
+  notices.push({kind:exceeded?'limit-over':'limit-near',priority:exceeded?0:reached?2:4,label:'Limite',title:exceeded?`${category}: limite mensal ultrapassado`:reached?`${category}: limite mensal atingido`:`${category}: ${Math.floor(percent)}% do limite mensal`,detail:exceeded?`Passou ${brl(over)} do limite de ${brl(limit)}.`:reached?`Você chegou ao limite de ${brl(limit)}.`:`Restam ${brl(remaining)} de ${brl(limit)}.`});
+ });
+ if(!TASKS_ERROR)TASKS.map(taskShape).filter(task=>!task.completed&&task.due&&task.due<today).forEach(task=>{
+  const due=agendaDate(task.due),dateLabel=due?due.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}):task.due;
+  notices.push({kind:'overdue',priority:1,label:'Tarefa atrasada',title:task.title,detail:`Prazo era ${dateLabel}.`});
+ });
+ notices.sort((a,b)=>a.priority-b.priority||a.title.localeCompare(b.title,'pt-BR'));
+ const unavailable=[];if(TASKS_ERROR)unavailable.push('tarefas atrasadas');
+ $('#alertsCard').hidden=view!=='visao'||(!notices.length&&!unavailable.length);
+ $('#alertsCount').textContent=notices.length?`${notices.length} ${notices.length===1?'aviso':'avisos'}`:unavailable.length?'Verificação parcial':'Tudo em dia';
+ const rows=notices.map(item=>`<article class="notice-item ${item.kind}"><span class="notice-mark" aria-hidden="true"></span><div class="notice-copy"><div class="notice-title">${esc(item.title)}</div><div class="notice-detail">${esc(item.detail)}</div></div><span class="chip notice-type">${esc(item.label)}</span></article>`).join('');
+ const warning=unavailable.length?`<p class="agenda-warning" role="status">Não consegui conferir ${esc(unavailable.join(' e '))} agora. Atualize o painel para tentar novamente.</p>`:'';
+ $('#alertsList').innerHTML=warning+(rows?`<div class="notice-list">${rows}</div>`:unavailable.length?'':'<div class="notice-empty">Nenhum limite perto de estourar ou tarefa atrasada.</div>');
+}
+function tasks(){
+ const items=TASKS.map(taskShape);
+ const open=items.filter(t=>!t.completed).sort((a,b)=>String(a.due||'9999-12-31').localeCompare(String(b.due||'9999-12-31'))||b.created.localeCompare(a.created));
+ const done=items.filter(t=>t.completed).sort((a,b)=>b.created.localeCompare(a.created));
+ const ordered=[...open,...done],completed=done.length,total=items.length,progress=total?Math.round(completed/total*100):0;
+ const empty=TASKS_ERROR?`<div class="task-empty"><div class="ko">${ic('alert',20)}</div><b>Não consegui carregar as tarefas</b><p>${esc(TASKS_ERROR)}</p></div>`:!items.length?`<div class="task-empty"><div class="ko">${ic('check',20)}</div><b>Sua lista começa aqui</b><p>As tarefas que você cadastrar pelo NexZap vão aparecer aqui.</p></div>`:'';
+ const cards=ordered.map(task=>{
+  const dueDate=task.due?new Date(task.due+'T12:00:00'):null;
+  const dueLabel=dueDate&&!Number.isNaN(dueDate.getTime())?dueDate.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.',''):'Sem prazo';
+  const late=!task.completed&&task.due&&task.due<iso(TODAY);
+  return `<article class="task-item ${task.completed?'completed':''}"><span class="task-mark" aria-label="${task.completed?'Concluída':'Pendente'}">${task.completed?ic('check',15):''}</span><div class="task-content"><div class="task-title">${esc(task.title)}</div><div class="task-meta"><span class="chip ${late?'late':'due'}">${late?'Atrasada · ':''}${esc(dueLabel)}</span>${task.repeat?`<span class="chip">${esc(task.repeat)}</span>`:''}<span class="chip ${task.completed?'finished':'pending'}">${task.completed?'Concluída':'Pendente'}</span></div><div class="task-actions"><button class="budget-action" type="button" data-task-toggle="${esc(task.id)}" data-completed="${task.completed}" ${task.id?'':'disabled'}>${task.completed?'Reabrir tarefa':'Marcar como feita'}</button><button class="budget-action del" type="button" data-task-delete="${esc(task.id)}" data-task-title="${esc(task.title)}" ${task.id?'':'disabled'}>Apagar</button></div></div></article>`
+ }).join('');
+ $('#taskc').innerHTML=`<div class="ch"><div class="task-heading"><span class="ko">${ic('check',21)}</span><div><h2>Minhas tarefas</h2><p>Acompanhe o que está pendente e o que já concluiu.</p></div></div><button class="btn" id="taskNew" type="button">${ic('plus',16)} Nova tarefa</button></div><p class="auth-status" id="taskActionStatus" role="status" aria-live="polite"></p>${total?`<div class="task-summary"><span class="chip pending">${open.length} ${open.length===1?'pendente':'pendentes'}</span><span class="chip finished">${completed} ${completed===1?'concluída':'concluídas'}</span></div><div class="task-progress" role="progressbar" aria-label="Tarefas concluídas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><i style="width:${progress}%"></i></div><div class="task-grid">${cards}</div>`:empty}`;
+}
+function syncTaskRecurrence(){const recurrence=$('#taskRecurrence').value,wrap=$('#taskRecurrenceDayWrap'),day=$('#taskRecurrenceDay'),label=$('#taskRecurrenceDayLabel');wrap.hidden=recurrence!=='weekly'&&recurrence!=='monthly';day.max=recurrence==='weekly'?'7':'31';day.value=String(Math.min(Number(day.value)||1,Number(day.max)));label.textContent=recurrence==='weekly'?'Dia da semana (1 = segunda, 7 = domingo)':'Dia do mês';}
+function openTaskDialog(){const form=$('#taskForm'),status=$('#taskStatus');form.reset();$('#taskRecurrence').value='none';$('#taskRecurrenceDay').value='1';status.textContent='';status.classList.remove('err');syncTaskRecurrence();$('#taskDialog').showModal();$('#taskTitleInput').focus()}
+$('#taskc').addEventListener('click',async e=>{
+ if(e.target.closest('#taskNew')){openTaskDialog();return}
+ const toggle=e.target.closest('[data-task-toggle]');
+ if(toggle){
+ if(!panelSupabase){$('#taskActionStatus').textContent='Sua sessão não está conectada. Entre novamente para atualizar a tarefa.';$('#taskActionStatus').classList.add('err');return}
+  const id=toggle.dataset.taskToggle,completed=toggle.dataset.completed!=='true';toggle.disabled=true;
+  try{const{data,error}=await panelSupabase.rpc('panel_set_task_completed',{p_id:id,p_completed:completed});if(error)throw error;if(data&&data.success===false)throw new Error(data.message||'Não foi possível atualizar a tarefa.');await refreshPanel()}
+  catch(error){console.error('Falha ao atualizar tarefa',error);const actionStatus=$('#taskActionStatus');actionStatus.textContent='Não foi possível atualizar. Confira se panel_set_task_completed foi criada no Supabase.'+(error&&error.message?' Detalhe: '+error.message:'');actionStatus.classList.add('err')}
+  return;
+ }
+ const remove=e.target.closest('[data-task-delete]');
+ if(remove){const dialog=$('#taskDeleteDialog');dialog.dataset.id=remove.dataset.taskDelete;$('#taskDeleteName').textContent=remove.dataset.taskTitle||'esta tarefa';$('#taskDeleteStatus').textContent='';$('#taskDeleteStatus').classList.remove('err');dialog.showModal()}
+});
+$('#taskRecurrence').addEventListener('change',syncTaskRecurrence);
+$('#taskCancel').addEventListener('click',()=>$('#taskDialog').close());
+$('#taskForm').addEventListener('submit',async e=>{
+ e.preventDefault();const title=$('#taskTitleInput').value.trim(),dueDate=$('#taskDueDate').value||null,recurrence=$('#taskRecurrence').value,day=Number($('#taskRecurrenceDay').value),status=$('#taskStatus'),save=$('#taskSave');
+ if(!title||title.length>200){status.textContent='Digite um nome de tarefa com até 200 caracteres.';status.classList.add('err');return}
+ if((recurrence==='weekly'&&(day<1||day>7))||(recurrence==='monthly'&&(day<1||day>31))){status.textContent=recurrence==='weekly'?'Escolha um dia da semana entre 1 e 7.':'Escolha um dia do mês entre 1 e 31.';status.classList.add('err');return}
+ if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para salvar.';status.classList.add('err');return}
+ save.disabled=true;save.textContent='Salvando…';status.textContent='';status.classList.remove('err');
+ try{const{data,error}=await panelSupabase.rpc('panel_create_task',{p_title:title,p_due_date:dueDate,p_recurrence:recurrence,p_recurrence_day:recurrence==='weekly'||recurrence==='monthly'?day:null});if(error)throw error;if(data&&data.success===false)throw new Error(data.message||'Não foi possível criar a tarefa.');$('#taskDialog').close();await refreshPanel()}
+ catch(error){console.error('Falha ao criar tarefa',error);status.textContent='Não foi possível criar a tarefa. Confira se panel_create_task foi criada no Supabase.'+(error&&error.message?' Detalhe: '+error.message:'');status.classList.add('err')}
+ finally{save.disabled=false;save.textContent='Criar tarefa'}
+});
+$('#taskDeleteCancel').addEventListener('click',()=>$('#taskDeleteDialog').close());
+$('#taskDeleteForm').addEventListener('submit',async e=>{
+ e.preventDefault();const dialog=$('#taskDeleteDialog'),id=dialog.dataset.id||'',status=$('#taskDeleteStatus'),submit=$('#taskDeleteSubmit');
+ if(!id){status.textContent='Não encontrei o identificador desta tarefa. Atualize o painel e tente novamente.';status.classList.add('err');return}
+ if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para apagar.';status.classList.add('err');return}
+ submit.disabled=true;submit.textContent='Apagando…';status.textContent='';
+ try{const{data,error}=await panelSupabase.rpc('panel_delete_task',{p_id:id});if(error)throw error;if(data&&data.success===false)throw new Error(data.message||'Não foi possível apagar a tarefa.');dialog.close();await refreshPanel()}
+ catch(error){console.error('Falha ao apagar tarefa',error);status.textContent='Não foi possível apagar. Confira se panel_delete_task foi criada no Supabase.'+(error&&error.message?' Detalhe: '+error.message:'');status.classList.add('err')}
+ finally{submit.disabled=false;submit.textContent='Apagar tarefa'}
+});
+// ---------- gráfico de linhas ----------
+function series(){if(CM==='m'){const o=[];for(let k=5;k>=0;k--){const a=new Date(TODAY.getFullYear(),TODAY.getMonth()-k,1,12),b=new Date(a.getFullYear(),a.getMonth()+1,0,12),l=TX.filter(t=>inR(t,[a,b]));o.push({l:a.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),i:S(l,'in'),e:S(l,'out')})}return o}
+if(CM==='d'){const r=range(),o=[];for(let k=6;k>=0;k--){const a=addD(r[1],-k),p=addD(a,-7),l=TX.filter(t=>inR(t,[a,a])),prev=TX.filter(t=>inR(t,[p,p]));o.push({l:a.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),i:S(l,'in'),e:S(l,'out'),pi:S(prev,'in'),pe:S(prev,'out')})}return o}
+const r=range(),days=Math.round((r[1]-r[0])/864e5)+1,n=Math.max(6,Math.ceil(days/7)),o=[];
+for(let k=0;k<n;k++){const en=addD(r[1],-7*(n-1-k)),st=addD(en,-6),pe=addD(en,-7*n),ps=addD(pe,-6),l=TX.filter(t=>inR(t,[st,en])),p=TX.filter(t=>inR(t,[ps,pe]));
+o.push({l:String(en.getDate()).padStart(2,'0')+'/'+String(en.getMonth()+1).padStart(2,'0'),i:S(l,'in'),e:S(l,'out'),pi:S(p,'in'),pe:S(p,'out')})}return o}
+function drawChart(){const cw=Math.round($('#cw').clientWidth);if(!cw)return;CD=series();const n=CD.length,W=Math.max(300,cw),mob=W<520,H=mob?300:250,L=mob?46:46,T=14,B=mob?32:26,fs=mob?12.5:10,pw=W-L-14,ph=H-T-B,cmp=CMP&&(CM==='w'||CM==='d');
+const vs=[];CD.forEach(d=>{if(SH.i){vs.push(d.i);cmp&&vs.push(d.pi)}if(SH.e){vs.push(d.e);cmp&&vs.push(d.pe)}});
+let mx=Math.max(100,...vs)*1.1;const st=10**Math.floor(Math.log10(mx));mx=Math.ceil(mx/st)*st;
+const X=i=>L+pw*i/(n-1),Y=v=>T+ph*(1-v/mx);G={X,L,W,pw,n,T,ph,Y};
+const P2=a=>a.map((v,i)=>{if(!i)return`M${X(0)},${Y(v)}`;const m=(X(i-1)+X(i))/2;return`C${m},${Y(a[i-1])} ${m},${Y(v)} ${X(i)},${Y(v)}`}).join('');
+let s=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--g)" stop-opacity=".25"/><stop offset="1" stop-color="var(--g)" stop-opacity="0"/></linearGradient></defs>`;
+for(let k=0;k<=4;k++){const v=mx*k/4,y=Y(v);s+=`<line x1="${L}" x2="${W-14}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${L-8}" y="${y+4}" text-anchor="end" fill="var(--m)" font-size="${fs}">${v>=1000?(v/1000).toFixed(v%1000?1:0).replace('.',',')+'k':Math.round(v)}</text>`}
+CD.forEach((d,i)=>{s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" fill="var(--m)" font-size="${fs}">${d.l}</text>`});
+const ln=(a,c,dash,area)=>(area?`<path d="${P2(a)}L${X(n-1)},${Y(0)}L${X(0)},${Y(0)}Z" fill="url(#ag)"/>`:'')+`<path d="${P2(a)}" fill="none" stroke="${c}" stroke-width="${mob?3:2.4}" stroke-linecap="round" ${dash?'stroke-dasharray="5 5" opacity=".45"':''}/>`;
+if(SH.i){cmp&&(s+=ln(CD.map(d=>d.pi),'var(--g)',1));s+=ln(CD.map(d=>d.i),'var(--g)',0,1)}
+if(SH.e){cmp&&(s+=ln(CD.map(d=>d.pe),'var(--r)',1));s+=ln(CD.map(d=>d.e),'var(--r)')}
+$('#svg').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#svg').innerHTML=s+'<g id="hg"></g>';$('#cmp').hidden=CM==='m'}
+function hover(i,rc){const d=CD[i],x=G.X(i),cmp=CMP&&(CM==='w'||CM==='d');
+$('#hg').innerHTML=`<line x1="${x}" x2="${x}" y1="${G.T}" y2="${G.T+G.ph}" stroke="var(--m)" stroke-opacity=".5"/>`+(SH.i?`<circle cx="${x}" cy="${G.Y(d.i)}" r="4.5" fill="var(--g)"/>`:'')+(SH.e?`<circle cx="${x}" cy="${G.Y(d.e)}" r="4.5" fill="var(--r)"/>`:'');
+const t=$('#tip');t.hidden=false;t.innerHTML=`<b>${CM==='w'?'Semana até ':''}${d.l}</b>`+(SH.i?`<div><span class="dot" style="background:var(--g)"></span>${brl(d.i)}${cmp?`<s>${brl(d.pi)}</s>`:''}</div>`:'')+(SH.e?`<div><span class="dot" style="background:var(--r)"></span>${brl(d.e)}${cmp?`<s>${brl(d.pe)}</s>`:''}</div>`:'');
+const px=x/G.W*rc.width;t.style.left=Math.max(0,Math.min(rc.width-t.offsetWidth,px-t.offsetWidth/2))+'px'}
+$('#svg').addEventListener('pointermove',e=>{if(!G)return;const rc=e.currentTarget.getBoundingClientRect(),x=(e.clientX-rc.left)/rc.width*G.W;hover(Math.max(0,Math.min(G.n-1,Math.round((x-G.L)/(G.pw/(G.n-1))))),rc)});
+$('#svg').addEventListener('pointerleave',()=>{$('#hg').innerHTML='';$('#tip').hidden=true});
+$('#cm').onclick=e=>{const m=e.target.dataset.m;if(!m)return;CM=m;$$('#cm button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));drawChart()};
+$$('[data-s]').forEach(b=>b.onclick=()=>{SH[b.dataset.s]=SH[b.dataset.s]?0:1;b.classList.toggle('off',!SH[b.dataset.s]);if(!SH.i&&!SH.e){SH.i=SH.e=1;$$('[data-s]').forEach(x=>x.classList.remove('off'))}drawChart()});
+$('#cmp').onclick=()=>{CMP=CMP?0:1;$('#cmp').classList.toggle('on',!!CMP);drawChart()};
+// ---------- planejamento ----------
+function spentM(){const a=new Date(TODAY.getFullYear(),TODAY.getMonth(),1,12);return by(TX.filter(t=>inR(t,[a,TODAY])))}
+function budgets(){
+ const sp=spentM();
+ $('#budc').innerHTML='<div class="ch"><div><h2>Planejamento mensal</h2><p class="mut">Defina um limite por categoria e acompanhe o mês atual.</p></div><button class="btn gh" id="budgetNew" type="button">+ Novo limite</button></div><div class="gg">'+Object.keys(LIM).map(c=>{const l=LIM[c],g=sp[c]||0,p=l?g/l*100:0,st=!l?['','Defina um limite']:p>100?['dn','Orçamento excedido em '+brl(g-l)]:p>=80?['wn','Atenção: restam '+brl(l-g)]:['up','Restam '+brl(l-g)],col=p>100?'var(--r)':p>=80?'var(--y)':'var(--g)';
+  return`<div class="card"><div class="ch" style="margin:0 0 8px"><b><span class="dot" style="background:${CC[c]||'var(--bl)'}"></span>${esc(c)}</b><span class="lim">${brl(l)}</span></div><div class="sp">Gasto<b>${brl(g)}</b></div><div class="bar"><i style="width:${Math.min(p,100)}%;background:${col}"></i></div><div class="sp"><span>${p.toFixed(0)}% do limite</span></div>${l?`${p>=80?ic('alert',14)+' ':''}<span class="chip ${st[0]}">${st[1]}</span>`:''}<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="budget-action" type="button" data-budget-category="${esc(c)}">${l?'Editar limite':'Definir limite'}</button>${l?`<button class="budget-action del" type="button" data-budget-delete="${esc(c)}">Apagar</button>`:''}</div></div>`
+ }).join('')+'</div>';
+}
+function openBudgetDialog(category=''){const categories=Object.keys(LIM).filter(c=>c!=='Contas');$('#budgetCategoryOptions').innerHTML=categories.map(c=>`<option value="${esc(c)}"></option>`).join('');$('#budgetCategory').value=category||'';$('#budgetPeriod').value='mes';$('#budgetAmount').value=category&&LIM[category]>0?LIM[category]:'';$('#budgetStatus').textContent='';$('#budgetStatus').classList.remove('err');$('#budgetDialog').showModal();$('#budgetCategory').focus()}
+function openBudgetDeleteDialog(category){$('#budgetDeleteDialog').dataset.category=category;$('#budgetDeleteCategory').textContent=category;$('#budgetDeleteStatus').textContent='';$('#budgetDeleteStatus').classList.remove('err');$('#budgetDeleteDialog').showModal()}
+$('#budc').addEventListener('click',e=>{if(e.target.closest('#budgetNew')){openBudgetDialog();return}const remove=e.target.closest('[data-budget-delete]');if(remove){openBudgetDeleteDialog(remove.dataset.budgetDelete);return}const button=e.target.closest('[data-budget-category]');if(button)openBudgetDialog(button.dataset.budgetCategory)});
+$('#budgetCancel').onclick=()=>$('#budgetDialog').close();$('#budgetDeleteCancel').onclick=()=>$('#budgetDeleteDialog').close();
+$('#budgetForm').addEventListener('submit',async e=>{e.preventDefault();const category=$('#budgetCategory').value.trim(),period=$('#budgetPeriod').value,limit=Number($('#budgetAmount').value),status=$('#budgetStatus'),save=$('#budgetSave');if(!category||category.length>50||!Number.isFinite(limit)||limit<=0){status.textContent='Informe um nome de até 50 caracteres e um valor maior que zero.';status.classList.add('err');return}if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para salvar.';status.classList.add('err');return}save.disabled=true;save.textContent='Salvando…';status.textContent='';try{const{error}=await panelSupabase.rpc('panel_set_budget',{p_category:category,p_limit:limit,p_period:period});if(error)throw error;if(period==='mes')LIM[category]=limit;$('#budgetDialog').close();render();await refreshPanel()}catch(error){status.textContent='Não foi possível salvar. A função panel_set_budget no Supabase precisa aceitar também o período (dia, semana ou mes).';status.classList.add('err')}finally{save.disabled=false;save.textContent='Salvar limite'}});
+$('#budgetDeleteForm').addEventListener('submit',async e=>{e.preventDefault();const category=$('#budgetDeleteDialog').dataset.category,status=$('#budgetDeleteStatus'),submit=$('#budgetDeleteSubmit');if(!category){status.textContent='Não encontrei a categoria do limite.';status.classList.add('err');return}if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para excluir.';status.classList.add('err');return}submit.disabled=true;submit.textContent='Excluindo…';status.textContent='';let deleted=false;try{const{error}=await panelSupabase.rpc('panel_delete_budget',{p_category:category,p_period:'todos'});if(error)throw error;deleted=true;if(DEFAULT_LIMIT_CATEGORIES.has(category))LIM[category]=0;else delete LIM[category];$('#budgetDeleteDialog').close();render();await refreshPanel()}catch(error){if(!deleted){status.textContent='Não foi possível excluir. Crie a função panel_delete_budget no Supabase e tente novamente.';status.classList.add('err')}}finally{submit.disabled=false;submit.textContent='Excluir limites'}});
+// ---------- metas ----------
+function goals(){$('#goalc').innerHTML='<div class="ch"><div><h2>Metas financeiras</h2><p class="mut">Acompanhe o quanto falta para cada objetivo.</p></div><button class="btn gh" id="goalNew" type="button">+ Criar meta</button></div><div class="gg">'+GOALS.map((g,i)=>{const p=Math.min(100,g.s/g.t*100),rem=Math.max(0,g.t-g.s),due=g.d?String(g.d).slice(0,10):'';let f=due?'Prazo: '+due.split('-').reverse().join('/'):'Defina um prazo pelo bot para acompanhar a previsão.';
+if(rem===0)f='Meta concluída.';else if(g.a>0){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+Math.ceil(rem/g.a),1);f='Previsão: '+d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+' (aporte de '+brl(g.a)+'/mês)'}
+return`<div class="card"><div class="ch" style="margin-bottom:6px"><b>${esc(g.n)}</b><span class="chip up">${p.toFixed(0)}%</span></div><div class="big">${brl(g.s)}</div><div class="ks">de ${brl(g.t)}</div><div class="bar" style="height:8px;margin:12px 0"><i style="width:${p}%;background:var(--g)"></i></div><div class="sp">Falta<b>${brl(rem)}</b></div><div class="ks">${f}</div><div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="budget-action" type="button" data-goal-edit="${i}">Editar meta</button><button class="budget-action del" type="button" data-goal-delete="${i}">Apagar meta</button></div></div>`}).join('')+'</div>';if(!GOALS.length)$('#goalc').lastElementChild.innerHTML='<p class="mut">Você ainda não tem metas registradas pelo bot.</p>'}
+function openGoalDialog(goal=null){const form=$('#goalForm'),dialog=$('#goalDialog');form.reset();$('#goalStatus').textContent='';$('#goalStatus').classList.remove('err');if(goal){dialog.dataset.editing='true';dialog.dataset.oldName=goal.n;dialog.dataset.oldAmount=String(goal.t);dialog.dataset.oldDate=goal.d||'';$('#goalTitle').textContent='Editar meta financeira';$('#goalDescription').textContent='Atualize o nome, o valor ou o prazo da meta.';$('#goalSave').textContent='Salvar alterações';$('#goalName').value=goal.n;$('#goalAmount').value=String(goal.t);$('#goalDate').value=goal.d||''}else{dialog.dataset.editing='false';delete dialog.dataset.oldName;delete dialog.dataset.oldAmount;delete dialog.dataset.oldDate;$('#goalTitle').textContent='Criar meta financeira';$('#goalDescription').textContent='Escolha um nome e o valor que deseja alcançar.';$('#goalSave').textContent='Salvar meta'}dialog.showModal();$('#goalName').focus()}
+$('#goalc').addEventListener('click',e=>{const edit=e.target.closest('[data-goal-edit]');if(edit){const goal=GOALS[Number(edit.dataset.goalEdit)];if(goal)openGoalDialog(goal);return}const remove=e.target.closest('[data-goal-delete]');if(remove){const goal=GOALS[Number(remove.dataset.goalDelete)];if(goal)openGoalDeleteDialog(goal);return}if(e.target.closest('#goalNew'))openGoalDialog()});
+$('#goalCancel').addEventListener('click',()=>$('#goalDialog').close());
+function openGoalDeleteDialog(goal){const dialog=$('#goalDeleteDialog');dialog.dataset.name=goal.n;dialog.dataset.amount=String(goal.t);dialog.dataset.date=goal.d||'';$('#goalDeleteName').textContent=goal.n;$('#goalDeleteStatus').textContent='';$('#goalDeleteStatus').classList.remove('err');dialog.showModal()}
+$('#goalDeleteCancel').addEventListener('click',()=>$('#goalDeleteDialog').close());
+$('#goalDeleteForm').addEventListener('submit',async e=>{e.preventDefault();const dialog=$('#goalDeleteDialog'),name=dialog.dataset.name||'',amount=Number(dialog.dataset.amount),targetDate=dialog.dataset.date||null,status=$('#goalDeleteStatus'),submit=$('#goalDeleteSubmit');if(!name||!Number.isFinite(amount)){status.textContent='Não consegui identificar a meta. Feche e tente novamente.';status.classList.add('err');return}if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para excluir.';status.classList.add('err');return}submit.disabled=true;submit.textContent='Excluindo…';status.textContent='';try{const{data,error}=await panelSupabase.rpc('panel_delete_goal',{p_name:name,p_target_amount:amount,p_target_date:targetDate});if(error)throw error;if(!data||data.success!==true){status.textContent=data&&data.message?data.message:'Não foi possível excluir esta meta.';status.classList.add('err');return}dialog.close();await refreshPanel()}catch(error){console.error('Falha ao excluir meta pelo painel',error);status.textContent='Não foi possível excluir. Crie a função panel_delete_goal no Supabase e tente novamente.';status.classList.add('err')}finally{submit.disabled=false;submit.textContent='Excluir meta'}});
+$('#goalForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#goalName').value.trim(),amount=Number($('#goalAmount').value),targetDate=$('#goalDate').value||null,status=$('#goalStatus'),save=$('#goalSave'),dialog=$('#goalDialog'),editing=dialog.dataset.editing==='true';if(!name||name.length>80||!Number.isFinite(amount)||amount<=0){status.textContent='Informe um nome de até 80 caracteres e um valor maior que zero.';status.classList.add('err');return}if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para salvar.';status.classList.add('err');return}save.disabled=true;save.textContent=editing?'Salvando alterações…':'Salvando…';status.textContent='';try{let data,error;if(editing){const oldName=dialog.dataset.oldName||'',oldAmount=Number(dialog.dataset.oldAmount),oldDate=dialog.dataset.oldDate||null;if(!oldName||!Number.isFinite(oldAmount)){status.textContent='Não consegui identificar a meta original. Feche e tente novamente.';status.classList.add('err');return}({data,error}=await panelSupabase.rpc('panel_update_goal',{p_old_name:oldName,p_old_target_amount:oldAmount,p_old_target_date:oldDate,p_name:name,p_target_amount:amount,p_target_date:targetDate}));if(error)throw error;if(!data||data.success!==true){status.textContent=data&&data.message?data.message:'Não foi possível editar esta meta.';status.classList.add('err');return}}else{({data,error}=await panelSupabase.rpc('panel_create_goal',{p_name:name,p_target_amount:amount,p_target_date:targetDate}));if(error)throw error;if(data&&data.success===false)throw new Error(data.message||'Não foi possível salvar a meta.')}dialog.close();await refreshPanel()}catch(error){console.error(editing?'Falha ao editar meta pelo painel':'Falha ao criar meta pelo painel',error);const detail=error&&error.message?' Detalhe: '+error.message:'';status.textContent=(editing?'Não foi possível editar a meta.':'Não foi possível salvar a meta.')+detail;status.classList.add('err')}finally{save.disabled=false;save.textContent=editing?'Salvar alterações':'Salvar meta'}});
+// ---------- contas mensais ----------
+function monthlyBills(){
+ const cards=MONTHLY_BILLS.map((bill,index)=>{
+  const day=Number(bill.due_day||bill.recurrence_day)||0;
+  const type=bill.amount_type==='variavel'?'Variável':'Fixa';
+  const amount=bill.bill_amount==null?'Valor não informado':brl(bill.bill_amount);
+  const nextDate=String(bill.reminder_date||'').slice(0,10);
+  const dateLabel=nextDate?nextDate.split('-').reverse().join('/'):'A próxima data será calculada pelo bot';
+  return `<div class="card"><div class="ch" style="margin-bottom:8px"><b><span class="dot" style="background:var(--g)"></span>${esc(bill.bill_name||bill.text||'Conta mensal')}</b><span class="chip">${type}</span></div><div class="sp"><span>Vencimento</span><b>Todo dia ${day||'—'}</b></div><div class="sp"><span>Próximo aviso</span><b>${esc(dateLabel)}</b></div><div class="sp"><span>Valor</span><b>${esc(amount)}</b></div><div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="budget-action" type="button" data-bill-edit="${index}" ${bill.id?'':'disabled'}>Editar conta</button><button class="budget-action del" type="button" data-bill-delete="${index}">Apagar conta</button></div></div>`
+ }).join('');
+ const message=MONTHLY_BILLS_ERROR?`<p class="auth-status err" role="status">${esc(MONTHLY_BILLS_ERROR)}</p>`:'';
+ const empty=MONTHLY_BILLS_ERROR?'':'<div class="card"><p class="mut">Você ainda não cadastrou contas mensais. Crie uma para o bot lembrar você no vencimento.</p></div>';
+  const reminderCards=REMINDERS.slice().sort((a,b)=>String(a.reminder_date||'').localeCompare(String(b.reminder_date||''))||String(a.remind_at||'').localeCompare(String(b.remind_at||''))).map((reminder,index)=>{
+  const date=String(reminder.reminder_date||'').slice(0,10);
+  const dateLabel=date?date.split('-').reverse().join('/'):'Data não informada';
+  const time=reminder.remind_at?new Date(reminder.remind_at).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}):'';
+  const recurring=reminder.recurrence==='monthly'?`Todo mês${Number(reminder.recurrence_day)?`, dia ${Number(reminder.recurrence_day)}`:''}`:reminder.recurrence==='weekly'?`Toda semana${Number(reminder.recurrence_day)?` · ${['','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado','domingo'][Number(reminder.recurrence_day)]||''}`:''}`:'';
+  const notice=time?`Aviso às ${esc(time)}`:'Sem horário de aviso automático';
+  return `<div class="card"><div class="ch" style="margin-bottom:8px"><b><span class="dot" style="background:var(--bl)"></span>${esc(reminder.text||'Lembrete')}</b>${recurring?`<span class="chip">${esc(recurring)}</span>`:''}</div><div class="sp"><span>Data</span><b>${esc(dateLabel)}</b></div><div class="sp"><span>Notificação</span><b>${notice}</b></div><div class="sp"><span>Situação</span><b>${reminder.sent?'Aviso enviado':'Ativo'}</b></div><div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="budget-action" type="button" data-reminder-edit="${index}" ${reminder.id?'':'disabled'}>Editar lembrete</button><button class="budget-action del" type="button" data-reminder-delete="${index}" ${reminder.id?'':'disabled'}>Apagar lembrete</button></div></div>`;
+ }).join('');
+ const reminderMessage=REMINDERS_ERROR?`<p class="auth-status err" role="status">${esc(REMINDERS_ERROR)}</p>`:'';
+ const reminderEmpty=REMINDERS_ERROR?'':'<div class="card"><p class="mut">Você ainda não tem lembretes registrados pelo bot.</p></div>';
+ $('#billc').innerHTML=`<div class="ch"><div><h2>Contas mensais</h2><p class="mut">Gerencie as contas recorrentes que o NexZap lembra pelo WhatsApp.</p></div><button class="btn gh" id="billNew" type="button">+ Nova conta</button></div>${message}${cards?`<div class="gg">${cards}</div>`:empty}<div style="margin-top:28px"><div class="ch"><div><h2>Lembretes</h2><p class="mut">Crie, edite e apague os lembretes do NexZap.</p></div><button class="btn gh" id="reminderNew" type="button">+ Novo lembrete</button></div>${reminderMessage}${reminderCards?`<div class="gg">${reminderCards}</div>`:reminderEmpty}</div>`;
+}
+function syncBillAmount(){
+ const variable=$('#billType').value==='variavel';
+ $('#billAmount').required=!variable;
+ $('#billAmountLabel').textContent=variable?'Valor estimado (opcional, R$)':'Valor (R$)';
+ $('#billAmount').placeholder=variable?'Deixe em branco se não souber':'Ex.: 150,00';
+}
+function openBillDialog(bill=null){
+ const dialog=$('#billDialog');$('#billForm').reset();
+ delete dialog.dataset.editing;delete dialog.dataset.id;
+ $('#billStatus').textContent='';$('#billStatus').classList.remove('err');
+ if(bill){
+  dialog.dataset.editing='true';dialog.dataset.id=String(bill.id||'');
+  $('#billTitle').textContent='Editar conta mensal';$('#billDescription').textContent='Atualize os dados e os próximos lembretes desta conta.';$('#billSave').textContent='Salvar alterações';
+  $('#billName').value=bill.bill_name||bill.text||'';$('#billDueDay').value=String(bill.recurrence_day||'');$('#billType').value=bill.amount_type==='variavel'?'variavel':'fixa';$('#billAmount').value=bill.bill_amount==null?'':String(bill.bill_amount);
+ }else{
+  $('#billTitle').textContent='Cadastrar conta mensal';$('#billDescription').textContent='Informe os dados da conta para receber os lembretes pelo NexZap.';$('#billSave').textContent='Salvar conta';$('#billType').value='fixa';
+ }
+ syncBillAmount();dialog.showModal();$('#billName').focus();
+}
+function openBillDeleteDialog(bill){
+ const dialog=$('#billDeleteDialog'),name=String(bill.bill_name||bill.text||'').trim();
+ dialog.dataset.name=name;$('#billDeleteName').textContent=name;
+ $('#billDeleteStatus').textContent='';$('#billDeleteStatus').classList.remove('err');dialog.showModal();
+}
+$('#billc').addEventListener('click',e=>{
+ if(e.target.closest('#reminderNew')){openReminderDialog();return}
+ const reminderEdit=e.target.closest('[data-reminder-edit]');
+ if(reminderEdit){const reminder=REMINDERS[Number(reminderEdit.dataset.reminderEdit)];if(reminder&&reminder.id)openReminderDialog(reminder);return}
+ const reminderDelete=e.target.closest('[data-reminder-delete]');
+ if(reminderDelete){const reminder=REMINDERS[Number(reminderDelete.dataset.reminderDelete)];if(reminder&&reminder.id)openReminderDeleteDialog(reminder);return}
+ if(e.target.closest('#billNew')){openBillDialog();return}
+ const edit=e.target.closest('[data-bill-edit]');
+ if(edit){const bill=MONTHLY_BILLS[Number(edit.dataset.billEdit)];if(bill&&bill.id)openBillDialog(bill);return}
+ const button=e.target.closest('[data-bill-delete]');
+ if(button){const bill=MONTHLY_BILLS[Number(button.dataset.billDelete)];if(bill)openBillDeleteDialog(bill)}
+});
+function syncReminderFields(){
+  const recurrence=$('#reminderRecurrence').value,monthly=recurrence==='monthly',weekly=recurrence==='weekly',repeating=monthly||weekly;
+  $('#reminderDateGroup').hidden=repeating;$('#reminderDayGroup').hidden=!monthly;$('#reminderWeekdayGroup').hidden=!weekly;
+  $('#reminderDate').required=!repeating;$('#reminderDay').required=monthly;$('#reminderWeekday').required=weekly;
+  $('#reminderTimeHelp').textContent=repeating?'Para lembretes recorrentes, sem horário escolhido, o aviso será às 09:00.':'Sem horário, o lembrete fica registrado sem aviso automático.';
+}
+function openReminderDialog(reminder=null){
+ const form=$('#reminderForm'),dialog=$('#reminderDialog');form.reset();delete dialog.dataset.editing;delete dialog.dataset.id;
+ $('#reminderRecurrence').value='none';$('#reminderTime').value='';
+ const todayParts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+ $('#reminderDate').min=`${todayParts.year}-${todayParts.month}-${todayParts.day}`;
+ if(reminder){
+  dialog.dataset.editing='true';dialog.dataset.id=String(reminder.id||'');
+  $('#reminderTitle').textContent='Editar lembrete';$('#reminderDescription').textContent='Altere o texto, a data, o horário ou a repetição do aviso.';$('#reminderSave').textContent='Salvar alterações';
+   $('#reminderText').value=reminder.text||'';$('#reminderRecurrence').value=['monthly','weekly'].includes(reminder.recurrence)?reminder.recurrence:'none';
+  $('#reminderDate').value=String(reminder.reminder_date||'').slice(0,10);$('#reminderDay').value=reminder.recurrence_day?String(reminder.recurrence_day):'';
+   $('#reminderWeekday').value=reminder.recurrence==='weekly'&&reminder.recurrence_day?String(reminder.recurrence_day):'1';
+  if(reminder.remind_at){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(reminder.remind_at)).map(p=>[p.type,p.value]));$('#reminderTime').value=`${parts.hour}:${parts.minute}`}
+ }else{
+  $('#reminderTitle').textContent='Novo lembrete';$('#reminderDescription').textContent='Crie um lembrete para o NexZap avisar você pelo WhatsApp.';$('#reminderSave').textContent='Salvar lembrete';
+ }
+ $('#reminderStatus').textContent='';$('#reminderStatus').classList.remove('err');syncReminderFields();dialog.showModal();$('#reminderText').focus();
+}
+$('#reminderRecurrence').addEventListener('change',syncReminderFields);
+$('#reminderCancel').addEventListener('click',()=>$('#reminderDialog').close());
+$('#reminderForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const text=$('#reminderText').value.trim(),recurrence=$('#reminderRecurrence').value,time=$('#reminderTime').value,status=$('#reminderStatus'),save=$('#reminderSave'),dialog=$('#reminderDialog'),editing=dialog.dataset.editing==='true',id=dialog.dataset.id||'';
+ if(!text||text.length>200){status.textContent='Informe o que você quer lembrar.';status.classList.add('err');return}
+ if(editing&&!id){status.textContent='Não encontrei o identificador deste lembrete. Atualize a página e tente novamente.';status.classList.add('err');return}
+ if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para salvar.';status.classList.add('err');return}
+ const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+ const today=`${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+  let reminderDate,recurrenceDay=null,remindAt=null;
+  const sendTime=time||'09:00';
+ if(recurrence==='monthly'){
+  recurrenceDay=Number($('#reminderDay').value);
+  if(!Number.isInteger(recurrenceDay)||recurrenceDay<1||recurrenceDay>31){status.textContent='Escolha um dia entre 1 e 31.';status.classList.add('err');return}
+  const [yearNow,monthNow]=today.split('-').map(Number);let year=yearNow,month=monthNow;
+  const dateFor=(y,m)=>`${y}-${String(m).padStart(2,'0')}-${String(Math.min(recurrenceDay,new Date(Date.UTC(y,m,0)).getUTCDate())).padStart(2,'0')}`;
+   reminderDate=dateFor(year,month);
+  if(reminderDate<today||(reminderDate===today&&sendTime<=`${dateParts.hour}:${dateParts.minute}`)){month++;if(month>12){month=1;year++}reminderDate=dateFor(year,month)}
+  remindAt=new Date(`${reminderDate}T${sendTime}:00-03:00`).toISOString();
+  }else if(recurrence==='weekly'){
+   recurrenceDay=Number($('#reminderWeekday').value);
+   if(!Number.isInteger(recurrenceDay)||recurrenceDay<1||recurrenceDay>7){status.textContent='Escolha um dia da semana.';status.classList.add('err');return}
+   const [yearNow,monthNow,dayNow]=today.split('-').map(Number),localToday=new Date(Date.UTC(yearNow,monthNow-1,dayNow));
+   const todayIso=localToday.getUTCDay()||7;let delta=(recurrenceDay-todayIso+7)%7;
+   if(delta===0&&sendTime<=`${dateParts.hour}:${dateParts.minute}`)delta=7;
+   localToday.setUTCDate(localToday.getUTCDate()+delta);
+   reminderDate=`${localToday.getUTCFullYear()}-${String(localToday.getUTCMonth()+1).padStart(2,'0')}-${String(localToday.getUTCDate()).padStart(2,'0')}`;
+   remindAt=new Date(`${reminderDate}T${sendTime}:00-03:00`).toISOString();
+ }else{
+  reminderDate=$('#reminderDate').value;
+  if(!reminderDate||reminderDate<today){status.textContent='Escolha hoje ou uma data futura.';status.classList.add('err');return}
+  if(time){remindAt=new Date(`${reminderDate}T${time}:00-03:00`).toISOString();if(Date.parse(remindAt)<=Date.now()){status.textContent='Escolha um horário futuro para esse lembrete.';status.classList.add('err');return}}
+ }
+ save.disabled=true;save.textContent='Salvando…';status.textContent='';
+ try{
+  const rpc=editing?'panel_update_reminder':'panel_create_reminder';
+  const args=editing?{p_id:id,p_text:text,p_reminder_date:reminderDate,p_remind_at:remindAt,p_recurrence:recurrence,p_recurrence_day:recurrenceDay}:{p_text:text,p_reminder_date:reminderDate,p_remind_at:remindAt,p_recurrence:recurrence,p_recurrence_day:recurrenceDay};
+  const{data,error}=await panelSupabase.rpc(rpc,args);
+  if(error)throw error;if(!data||data.success!==true)throw new Error(data&&data.message?data.message:`O Supabase não confirmou ${editing?'a edição':'o lembrete'}.`);
+  $('#reminderDialog').close();await refreshPanel();
+ }catch(error){console.error(editing?'Falha ao editar lembrete pelo painel':'Falha ao criar lembrete pelo painel',error);status.textContent=`Não foi possível ${editing?'editar':'salvar'} o lembrete. Confira se a função ${editing?'panel_update_reminder':'panel_create_reminder'} foi criada no Supabase.`+(error&&error.message?' Detalhe: '+error.message:'');status.classList.add('err')}
+ finally{save.disabled=false;save.textContent=editing?'Salvar alterações':'Salvar lembrete'}
+});
+function openReminderDeleteDialog(reminder){const dialog=$('#reminderDeleteDialog');dialog.dataset.id=String(reminder.id||'');$('#reminderDeleteName').textContent=reminder.text||'este lembrete';$('#reminderDeleteStatus').textContent='';$('#reminderDeleteStatus').classList.remove('err');dialog.showModal()}
+$('#reminderDeleteCancel').addEventListener('click',()=>$('#reminderDeleteDialog').close());
+$('#reminderDeleteForm').addEventListener('submit',async e=>{
+ e.preventDefault();const dialog=$('#reminderDeleteDialog'),id=dialog.dataset.id||'',status=$('#reminderDeleteStatus'),submit=$('#reminderDeleteSubmit');
+ if(!id){status.textContent='Não encontrei o identificador deste lembrete. Atualize a página e tente novamente.';status.classList.add('err');return}
+ if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para apagar.';status.classList.add('err');return}
+ submit.disabled=true;submit.textContent='Apagando…';status.textContent='';
+ try{const{data,error}=await panelSupabase.rpc('panel_delete_reminder',{p_id:id});if(error)throw error;if(!data||data.success!==true)throw new Error(data&&data.message?data.message:'O Supabase não confirmou a exclusão.');dialog.close();await refreshPanel()}
+ catch(error){console.error('Falha ao apagar lembrete pelo painel',error);status.textContent='Não foi possível apagar. Confira se a função panel_delete_reminder foi criada no Supabase.'+(error&&error.message?' Detalhe: '+error.message:'');status.classList.add('err')}
+ finally{submit.disabled=false;submit.textContent='Apagar lembrete'}
+});
+$('#billType').addEventListener('change',syncBillAmount);
+$('#billCancel').addEventListener('click',()=>$('#billDialog').close());
+$('#billDeleteCancel').addEventListener('click',()=>$('#billDeleteDialog').close());
+$('#billForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('#billName').value.trim(),day=Number($('#billDueDay').value),type=$('#billType').value,rawAmount=$('#billAmount').value.trim(),amount=rawAmount===''?null:Number(rawAmount),status=$('#billStatus'),save=$('#billSave');
+ if(!name||name.length>80||!Number.isInteger(day)||day<1||day>31||!['fixa','variavel'].includes(type)||(!Number.isFinite(amount)&&amount!==null)||(type==='fixa'&&(!Number.isFinite(amount)||amount<=0))||(amount!==null&&amount<=0)){
+  status.textContent='Confira o nome, o vencimento entre 1 e 31 e o valor da conta.';status.classList.add('err');return;
+ }
+ if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para salvar.';status.classList.add('err');return}
+ const dialog=$('#billDialog'),editing=dialog.dataset.editing==='true',id=dialog.dataset.id||'';
+ if(editing&&!id){status.textContent='Não encontrei o identificador desta conta. Atualize a página e tente novamente.';status.classList.add('err');return}
+ save.disabled=true;save.textContent=editing?'Salvando alterações…':'Salvando…';status.textContent='';
+ try{
+  const rpc=editing?'panel_update_monthly_bill':'panel_manage_monthly_bills';
+  const args=editing?{p_id:id,p_name:name,p_due_day:day,p_amount:amount,p_bill_type:type}:{p_action:'create',p_name:name,p_due_day:day,p_amount:amount,p_bill_type:type};
+  const{data,error}=await panelSupabase.rpc(rpc,args);
+  if(error)throw error;
+  if(!data||data.success!==true)throw new Error(data&&data.message?data.message:'O Supabase não confirmou a alteração.');
+  $('#billDialog').close();await refreshPanel();
+ }catch(error){console.error(editing?'Falha ao editar conta mensal':'Falha ao cadastrar conta mensal',error);status.textContent='Não foi possível '+(editing?'editar':'salvar')+'. Confira se as funções de contas mensais foram criadas no Supabase.'+(error&&error.message?' Detalhe: '+error.message:'');status.classList.add('err')}
+ finally{save.disabled=false;save.textContent=editing?'Salvar alterações':'Salvar conta'}
+});
+$('#billDeleteForm').addEventListener('submit',async e=>{
+ e.preventDefault();const dialog=$('#billDeleteDialog'),name=dialog.dataset.name||'',status=$('#billDeleteStatus'),submit=$('#billDeleteSubmit');
+ if(!name){status.textContent='Não consegui identificar a conta. Feche e tente novamente.';status.classList.add('err');return}
+ if(!panelSupabase){status.textContent='Sua sessão não está conectada. Entre novamente para apagar.';status.classList.add('err');return}
+ submit.disabled=true;submit.textContent='Apagando…';status.textContent='';
+ try{
+  const{data,error}=await panelSupabase.rpc('panel_manage_monthly_bills',{p_action:'delete',p_name:name});
+  if(error)throw error;
+  if(!data||data.success!==true)throw new Error(data&&data.message?data.message:'Não foi possível apagar essa conta.');
+  dialog.close();await refreshPanel();
+ }catch(error){console.error('Falha ao apagar conta mensal',error);status.textContent='Não foi possível apagar. Confira se a função panel_manage_monthly_bills foi criada no Supabase.'+(error&&error.message?' Detalhe: '+error.message:'');status.classList.add('err')}
+ finally{submit.disabled=false;submit.textContent='Apagar conta'}
+});
+// ---------- insights (calculados com os dados; arquitetura pronta para IA) ----------
+function summary(){const m=by(cur),i=S(cur,'in'),e=S(cur,'out'),sp=spentM();return{periodo:P,receitas:i,despesas:e,saldo:i-e,cat:m,ant:{cat:by(prv),receitas:S(prv,'in'),despesas:S(prv,'out')},orc:Object.keys(LIM).map(c=>({c,limite:LIM[c],gasto:sp[c]||0})),mesAtual:P==='cur',dia:TODAY.getDate(),diasMes:new Date(TODAY.getFullYear(),TODAY.getMonth()+1,0).getDate()}}
+const NexZapAI={endpoint:null,async insights(s){if(!this.endpoint)return null;try{const r=await fetch(this.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)});return await r.json()}catch(e){return null}}}; // defina endpoint para receber [{k:'good|warn|info',t:'texto'}] da IA
+function local(s){const o=[];if(!s.despesas)return[{k:'info',t:'Ainda não há dados suficientes neste período para gerar insights.'}];let b=null;
+for(const c in s.cat){const p=s.ant.cat[c]||0;if(p>=50&&s.cat[c]>=50){const d=(s.cat[c]-p)/p*100;if(!b||Math.abs(d)>Math.abs(b.d))b={c,d}}}
+if(b&&Math.abs(b.d)>=5)o.push({k:b.d<0?'good':'warn',t:`Você gastou ${Math.abs(b.d).toFixed(0)}% ${b.d<0?'menos':'mais'} com ${b.c.toLowerCase()} em relação ao período anterior.`});
+const sub=s.cat['Assinaturas'];if(sub)o.push({k:'info',t:`Suas assinaturas somam ${brl(sub)}, ${(sub/s.despesas*100).toFixed(0)}% das despesas do período.`});
+const w=s.orc.filter(x=>x.limite&&x.gasto/x.limite>=.8).sort((a,c)=>c.gasto/c.limite-a.gasto/a.limite)[0];
+if(w){const p=w.gasto/w.limite*100;o.push({k:'warn',t:p>100?`Você ultrapassou o orçamento de ${w.c.toLowerCase()} em ${brl(w.gasto-w.limite)} neste mês.`:`Você já utilizou ${p.toFixed(0)}% do orçamento de ${w.c.toLowerCase()} neste mês.`})}
+if(s.mesAtual&&s.dia>=7&&s.receitas>0){const sv=s.receitas-s.despesas/s.dia*s.diasMes;o.push({k:sv>=0?'good':'warn',t:sv>=0?`Se continuar nesse ritmo de gastos, poderá economizar ${brl(sv)} até o fim do mês, considerando as receitas já registradas.`:`Nesse ritmo, as despesas devem superar as receitas registradas em ${brl(-sv)} até o fim do mês.`})}
+const top=Object.entries(s.cat).sort((a,c)=>c[1]-a[1])[0];o.push({k:'info',t:`${top[0]} é sua maior categoria: ${(top[1]/s.despesas*100).toFixed(0)}% das despesas.`});return o}
+async function ins(){const s=summary();let l=await NexZapAI.insights(s);if(!Array.isArray(l))l=local(s);$('#ins').innerHTML=l.map(x=>{const k=['good','warn','info'].includes(x.k)?x.k:'info';return `<div class="ins ${k}"><span class="ko">${ic(k==='warn'?'alert':'spark',16)}</span><div>${esc(x.t)}</div></div>`}).join('')}
+// ---------- período, navegação, config ----------
+$('#seg').onclick=e=>{const p=e.target.dataset.p;if(!p)return;P=p;$$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('#cust').hidden=p!=='custom';render()};
+$('#da').value=CUS.a;$('#db').value=CUS.b;$('#cust').oninput=()=>{CUS={a:$('#da').value||CUS.a,b:$('#db').value||CUS.b};render()};
+$('#seg button').classList.add('on');
+function go(h){if(typeof h!=='string')h=location.hash.slice(1);view=NAV.some(n=>n[0]===h)||h==='movimentacoes'?h:'visao';const activeView=view==='movimentacoes'?'visao':view;$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===activeView));try{$('nav a.on').scrollIntoView({inline:'center',block:'nearest'})}catch(x){}
+$$('[data-v]').forEach(e=>e.hidden=!e.dataset.v.split(' ').includes(view));const ac=view==='conta',noPeriod=ac||view==='contas_mensais'||view==='tarefas'||view==='movimentacoes';$('#gr').hidden=view!=='visao';$('.top').classList.toggle('nogr',view!=='visao');$('#sub').hidden=ac;$('#seg').hidden=noPeriod;$('#cust').hidden=noPeriod||P!=='custom';window.scrollTo(0,0);drawChart()}
+addEventListener('hashchange',()=>go());
+$('#side').addEventListener('click',e=>{const a=e.target.closest('nav a');if(!a)return;e.preventDefault();go(a.dataset.n);try{history.replaceState(null,'','#'+a.dataset.n)}catch(x){}});let LW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==LW){LW=innerWidth;drawChart()}});
+function setName(){$('#nm').textContent=NAME?', '+NAME:''}
+// ---------- conta ----------
+let ACC={nome:'',email:'',tel:''};
+const tf=v=>{v=String(v||'').replace(/\D/g,'');if(v.startsWith('55')&&v.length>=12)v=v.slice(2);v=v.slice(0,11);const k=v.length>10?7:6;return v.length>6?`(${v.slice(0,2)}) ${v.slice(2,k)}-${v.slice(k)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v?`(${v}`:''};
+function fillAcc(){$('#an').value=ACC.nome;$('#ae').value=ACC.email;$('#at').value=tf(ACC.tel);$('#av').textContent=(ACC.nome.trim()[0]||'?').toUpperCase()}
+// Dados chegam do RPC autenticado depois de conferir a compra do painel.
+window.NexZap={load(d={}){
+if('nome' in d){NAME=String(d.nome||'');ACC.nome=NAME}
+if(d.email!=null)ACC.email=String(d.email);
+if(d.telefone!=null)ACC.tel=String(d.telefone);
+if(Array.isArray(d.transacoes)){
+ const incoming=d.transacoes.map(t=>{const rawDate=String(t.d||'');return{id:t.id??t.transaction_id??t.uuid??null,source:String(t.source||''),d:rawDate.slice(0,10),createdAt:String(t.created_at||t.createdAt||t.timestamp||t.data_hora||t.hora||(/T\d{2}:\d{2}/.test(rawDate)?rawDate:'')),n:String(t.n||'Movimentação'),c:String(t.c||'Outros'),t:t.t==='in'?'in':'out',v:Number(t.v)||0}});
+ applyTransactionOrder(incoming);
+}
+if('transacoesErro' in d)TRANSACTIONS_ERROR=String(d.transacoesErro||'');
+if(Array.isArray(d.metas)){GOALS.length=0;GOALS.push(...d.metas.map(g=>({n:String(g.n||'Meta'),t:Number(g.t)||0,s:Number(g.s)||0,d:String(g.d||'').slice(0,10),a:Number(g.a)||0})).filter(g=>g.t>0))}
+if(Array.isArray(d.reservas)){SAVINGS.length=0;SAVINGS.push(...d.reservas.map(r=>({note:String(r.note||''),amount:Number(r.amount)||0,createdAt:String(r.created_at||'')})).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)))}
+if(Array.isArray(d.contasMensais)){MONTHLY_BILLS.length=0;MONTHLY_BILLS.push(...d.contasMensais.map(b=>({id:String(b.id||''),bill_name:String(b.bill_name||''),text:String(b.text||''),bill_amount:b.bill_amount==null?null:Number(b.bill_amount),amount_type:String(b.amount_type||'fixa'),recurrence_day:Number(b.recurrence_day)||0,reminder_date:String(b.reminder_date||'').slice(0,10)})).filter(b=>b.bill_name||b.text))}
+if('contasMensaisErro' in d)MONTHLY_BILLS_ERROR=String(d.contasMensaisErro||'');
+if(Array.isArray(d.lembretes)){REMINDERS.length=0;REMINDERS.push(...d.lembretes.map(r=>({id:String(r.id||''),text:String(r.text||''),reminder_date:String(r.reminder_date||'').slice(0,10),remind_at:r.remind_at?String(r.remind_at):'',recurrence:String(r.recurrence||'none'),recurrence_day:Number(r.recurrence_day)||0,sent:r.sent===true||r.sent==='true'})).filter(r=>r.text||r.reminder_date))}
+if('lembretesErro' in d)REMINDERS_ERROR=String(d.lembretesErro||'');
+ if(Array.isArray(d.tarefas)){TASKS.length=0;TASKS.push(...d.tarefas)}
+ if('tarefasErro' in d)TASKS_ERROR=String(d.tarefasErro||'');
+if(d.orcamentos&&typeof d.orcamentos==='object')Object.entries(d.orcamentos).forEach(([c,v])=>{if(c&&c!=='__proto__'&&c!=='constructor')LIM[c]=Number(v)||0});
+ setName();fillAcc();goals();monthlyBills();tasks();render()
+}};
+function theme(t,save){document.documentElement.dataset.theme=t;const b=$('#th'),l=t==='dark';b.innerHTML=ic(l?'sun':'moon',18);b.title=b.ariaLabel=l?'Mudar para tema claro':'Mudar para tema escuro';if(save)try{localStorage.setItem('nz-theme',t)}catch(e){}}
+I.refresh='M23 4v6h-6M1 20v-6h6M3.5 9A9 9 0 0 1 18.2 5.7L23 10M1 14l4.8 4.3A9 9 0 0 0 20.5 15';$('#reload').innerHTML=ic('refresh',18);$('#reload').onclick=()=>location.reload();
+$('#th').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark',1);theme(document.documentElement.dataset.theme||'dark');
+setName();fillAcc();goals();monthlyBills();render();go();
+
+let panelSupabase=null,panelRefreshTimer=null;
+function authStatus(message,error=false){const el=$('#authStatus');el.textContent=message;el.classList.toggle('err',error)}
+function showLogin(message,error=false){$('#bootScreen').hidden=true;$('#app').hidden=true;$('#authScreen').hidden=false;if(message)authStatus(message,error)}
+function showPanel(){ $('#bootScreen').hidden=true;$('#authScreen').hidden=true;$('#app').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!$('#app').hidden&&view==='visao')drawChart()})) }
+function clearPanelData(){TX.length=0;GOALS.length=0;SAVINGS.length=0;MONTHLY_BILLS.length=0;MONTHLY_BILLS_ERROR='';TRANSACTIONS_ERROR='';REMINDERS.length=0;REMINDERS_ERROR='';TASKS.length=0;TASKS_ERROR='';Object.keys(LIM).forEach(c=>LIM[c]=0);NAME='';ACC={nome:'',email:'',tel:''};setName();fillAcc();goals();monthlyBills();tasks();render()}
+async function refreshPanel(){
+  if(!panelSupabase)return false;
+  const {data,error}=await panelSupabase.rpc('panel_dashboard_data');
+  if(error){
+    if($('#app').hidden)showLogin('Não consegui carregar seus dados. A integração do banco ainda precisa ser configurada.',true);
+    else $('#am').textContent='Falha ao atualizar. Vou tentar novamente.';
+    return false;
+  }
+  if(!data||data.access!==true){
+    clearInterval(panelRefreshTimer);panelRefreshTimer=null;
+    clearPanelData();
+    showLogin('Esse e-mail ainda não tem acesso ao painel. Confira se foi o mesmo usado na compra do adicional.',true);
+    return false;
+  }
+  const {data:transactionResult,error:transactionLoadError}=await panelSupabase.rpc('panel_list_transactions');
+  const transactionPayload=Array.isArray(transactionResult)?transactionResult[0]:transactionResult;
+  const transactionBody=transactionPayload&&(transactionPayload.panel_list_transactions||transactionPayload.data||transactionPayload);
+  const transactionItems=!transactionLoadError
+    ? (Array.isArray(transactionBody?.items)?transactionBody.items:Array.isArray(transactionBody)?transactionBody:[])
+    : (Array.isArray(data.transacoes)?data.transacoes:[]);
+  const {data:billResult,error:billLoadError}=await panelSupabase.rpc('panel_list_monthly_bills');
+  const billItems=!billLoadError&&billResult&&Array.isArray(billResult.items)?billResult.items:[];
+  const {data:reminderResult,error:reminderLoadError}=await panelSupabase.rpc('panel_list_reminders');
+  const reminderPayload=Array.isArray(reminderResult)?reminderResult[0]:reminderResult;
+  const reminderBody=reminderPayload&&(reminderPayload.panel_list_reminders||reminderPayload.data||reminderPayload);
+  const reminderItems=!reminderLoadError
+    ? (Array.isArray(reminderBody?.items)?reminderBody.items:Array.isArray(reminderBody)?reminderBody:reminderBody?.text?[reminderBody]:[])
+    : [];
+  const {data:taskResult,error:taskLoadError}=await panelSupabase.rpc('panel_list_tasks');
+  const taskPayload=Array.isArray(taskResult)?taskResult[0]:taskResult;
+  const taskBody=taskPayload&&(taskPayload.panel_list_tasks||taskPayload.data||taskPayload);
+  const taskItems=!taskLoadError
+    ? (Array.isArray(taskBody?.items)?taskBody.items:Array.isArray(taskBody)?taskBody:[])
+    : [];
+  window.NexZap.load({nome:data.nome||'',email:data.email||'',telefone:data.telefone||'',transacoes:transactionItems,transacoesErro:transactionLoadError?'panel_list_transactions ainda não está configurada.':'',metas:data.metas||[],orcamentos:data.orcamentos||{},reservas:data.reservas||[],contasMensais:billItems,contasMensaisErro:billLoadError?'Não consegui carregar suas contas mensais. Confira se a função do Supabase foi criada.':'',lembretes:reminderItems,lembretesErro:reminderLoadError?'A lista de lembretes precisa ser habilitada no Supabase (função panel_list_reminders).':'',tarefas:taskItems,tarefasErro:taskLoadError?'A lista de tarefas precisa ser habilitada no Supabase (função panel_list_tasks).':''});
+  showPanel();
+  if(!panelRefreshTimer)panelRefreshTimer=setInterval(refreshPanel,30000);
+  return true;
+}
+$('#authEmailForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!panelSupabase){authStatus('Configure a URL e a chave publicável do Supabase em painel-config.js.',true);return}
+  const email=$('#loginEmail').value.trim().toLowerCase();
+  $('#sendCode').disabled=true;authStatus('Enviando o código…');
+  let result;
+  try{
+    result=await panelSupabase.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  }catch(error){
+    console.error('Falha de rede ao pedir OTP ao Supabase Auth',error);
+    $('#sendCode').disabled=false;
+    authStatus('Não consegui conectar ao serviço de e-mail. Confira a internet e tente novamente.',true);
+    return;
+  }
+  $('#sendCode').disabled=false;
+  if(result.error){
+    const error=result.error,code=String(error.code||'');
+    console.error('Supabase Auth recusou o envio do OTP',{code,status:error.status,message:error.message});
+    let message='Não consegui enviar o código. Confira as configurações de e-mail no Supabase.';
+    if(code==='email_address_not_authorized')message='O SMTP personalizado não está ativo/salvo; o serviço padrão do Supabase não autoriza esse destinatário.';
+    else if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit')message='Muitos pedidos de código. Aguarde alguns minutos antes de tentar novamente.';
+    else if(code==='email_address_invalid')message='O endereço de e-mail parece inválido. Confira e tente novamente.';
+    else if(code==='unexpected_failure')message='O Supabase Auth ou o servidor Gmail falhou. Confira os logs de Auth no Supabase.';
+    else if(error.status===429)message='O Supabase limitou os envios. Aguarde antes de pedir outro código.';
+    else if(error.status>=500)message='O Supabase Auth ou o servidor Gmail falhou. Confira os logs de Auth no Supabase.';
+    const diagnostic=code|| (error.status?`HTTP ${error.status}`:'sem código');
+    authStatus(`${message} (diagnóstico: ${diagnostic})`,true);
+    return;
+  }
+  $('#authCodeForm').hidden=false;$('#loginCode').focus();authStatus('Código enviado. Confira sua caixa de entrada e o spam.');
+});
+$('#authCodeForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!panelSupabase)return;
+  const email=$('#loginEmail').value.trim().toLowerCase(),token=$('#loginCode').value.trim();
+  $('#verifyCode').disabled=true;authStatus('Validando o código…');
+  const {data,error}=await panelSupabase.auth.verifyOtp({email,token,type:'email'});
+  $('#verifyCode').disabled=false;
+  if(error||!data.session){authStatus('Código inválido ou expirado. Peça outro código e tente novamente.',true);return}
+  authStatus('Acesso confirmado. Carregando o painel…');
+  await refreshPanel();
+});
+$('#asv').onclick=async()=>{
+  if(!panelSupabase)return;
+  $('#asv').disabled=true;$('#am').textContent='Saindo…';
+  const {error}=await panelSupabase.auth.signOut();
+  $('#asv').disabled=false;
+  if(error){$('#am').textContent='Não consegui encerrar a sessão. Tente novamente.';return}
+  clearInterval(panelRefreshTimer);panelRefreshTimer=null;showLogin('Você saiu da sua conta.');
+};
+(async function initPanelAuth(){
+  const cfg=window.NZ_PANEL_CONFIG||{};
+  const setupError=(message)=>{
+    $('#authEmailForm').hidden=true;
+    $('#authCodeForm').hidden=true;
+    showLogin(message,true);
+  };
+  if(!cfg.supabaseUrl||!cfg.supabasePublishableKey){
+    setupError('Painel ainda não conectado. Preencha supabaseUrl e supabasePublishableKey em painel-config.js. Use a chave publicável sb_publishable_; não use a Secret Key.');
+    return;
+  }
+  if(!window.supabase||typeof window.supabase.createClient!=='function'){
+    setupError('Não consegui carregar o cliente Supabase. Verifique sua conexão com a internet e atualize esta página.');
+    return;
+  }
+  try{
+    panelSupabase=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
+    panelSupabase.auth.onAuthStateChange((event)=>{
+      if(event==='SIGNED_OUT'){
+        clearInterval(panelRefreshTimer);panelRefreshTimer=null;
+        clearPanelData();
+        showLogin('Você saiu da sua conta.');
+      }
+    });
+    const {data,error}=await panelSupabase.auth.getSession();
+    if(error){setupError('Não consegui iniciar a sessão. Atualize a página e tente novamente.');return}
+    $('#authEmailForm').hidden=false;
+    if(data.session)await refreshPanel();
+    else showLogin('Entre com o e-mail usado na compra do painel.');
+  }catch(error){
+    console.error('Falha ao iniciar o painel NexZap',error);
+    setupError('Falha ao conectar com o Supabase. Confira a URL e a chave publicável em painel-config.js.');
+  }
+})();
+</script></body></html>
+
+
+
+
+
